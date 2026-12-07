@@ -1,0 +1,1020 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<script>if (/\/cloud$/.test(location.pathname)) location.replace(location.pathname + '/' + location.search + location.hash);   // …/cloud 로 열면 …/cloud/ 로 (아래 base 가 맞게)</script>
+<base href="../">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Read Us! 리더스 2</title>
+<meta name="description" content="한 권 한 권 쌓아 내 키만큼, 교실 천장까지. 학생이 책과 감상을 기록하고 선생님이 승인하면 우리 반 책탑이 쌓여요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="리더스">
+<meta property="og:title" content="Read Us! 리더스 · 독서기록장">
+<meta property="og:description" content="한 권 한 권 쌓아 내 키만큼, 교실 천장까지. 학생 휴대폰으로 기록하고, 선생님이 승인하면 우리 반 책탑이 쌓여요.">
+<meta property="og:url" content="https://musicalpe.github.io/readus/">
+<meta property="og:image" content="https://musicalpe.github.io/readus/img/og-app.jpg?v=4">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="cloud/manifest.webmanifest" id="mf">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#F4EBDD">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="리더스">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+:root{--paper:#F4EBDD;--card:#FFFCF6;--ink:#3E2C20;--sub:#6E5847;--line:#DCCDB8;--line2:#B9A58C;--wood:#4E392B;--soft:#EFE4D2;--mustard:#E8B84E;--butter:#FBEBC4;--sage:#5E9C8A;--sagebg:#DDEBD3;--peach:#F8DCC8;--cream:#E9DCC8}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:'Noto Sans KR','Malgun Gothic',sans-serif;font-size:15px;line-height:1.5;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:'Gowun Batang',serif;margin:0;font-weight:700}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 40px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;background:none;border:0;padding:8px 16px 8px 8px;margin:-8px 0 -8px -8px;border-radius:16px;text-align:left}
+.brand img{width:46px;height:46px;flex:none;display:block;border-radius:10px}
+.brand b{font-family:'Gowun Batang',serif;font-size:22px}
+.brand small{display:block;font-size:12px;color:var(--sub)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{min-height:44px;padding:0 18px;border:0;border-radius:12px;background:var(--ink);color:var(--card);font-weight:700}
+.btn.line{background:var(--card);color:var(--ink);border:1px solid var(--line2)}
+.btn.small{min-height:44px;padding:0 14px;font-size:13px;border-radius:10px}
+.btn.wide{width:100%}
+.btn:disabled{opacity:.5;cursor:default}
+.card{background:var(--card);border-radius:18px;padding:18px 20px}
+.dark{background:var(--ink);color:var(--card)}
+.muted{color:var(--sub);font-size:13px}
+.dark .muted{color:var(--cream)}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--butter);white-space:nowrap}
+.pill.wait{background:var(--peach)}.pill.ok{background:var(--sagebg)}.pill.back{background:#F3D2D2}
+.grid2{display:flex;flex-wrap:wrap;gap:18px;align-items:stretch}
+.stack{display:flex;flex-direction:column;gap:12px}
+label.f{display:block;font-size:12px;font-weight:700;color:var(--sub);margin:10px 0 6px}
+.in{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+textarea.in{min-height:96px;resize:vertical;line-height:1.5}
+.in:focus,.btn:focus-visible,.name:focus-visible,.q:focus-visible,.found:focus-visible{outline:3px solid var(--mustard);outline-offset:1px}
+.bar{height:12px;border-radius:6px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:6px;background:var(--sage)}
+.cover{flex:0 0 60px;width:60px;height:84px;border-radius:4px 8px 8px 4px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:Jua,sans-serif;font-size:12px;line-height:1.2;padding:4px;overflow:hidden;color:var(--ink);border-left:6px solid rgba(62,44,32,.25)}
+img.cover{object-fit:cover;padding:0;border-left:0;display:block}
+.cvbtn{flex:0 0 60px;align-self:flex-start;padding:0;border:0;background:none;border-radius:4px 8px 8px 4px;cursor:zoom-in;transition:transform .08s ease,box-shadow .12s ease}
+.cvbtn:hover{transform:translateY(-2px);box-shadow:0 5px 14px rgba(62,44,32,.28)}
+.cvbtn:active{transform:translateY(1px) scale(.98);box-shadow:none}
+.cvbtn:focus-visible{outline:3px solid var(--mustard);outline-offset:2px}
+.cvbig{width:auto;min-width:120px;min-height:174px;height:min(62vh,348px);max-width:78vw;object-fit:contain;border-radius:6px 12px 12px 6px;box-shadow:0 8px 24px rgba(62,44,32,.3);background:var(--soft)}
+.cb{display:flex;gap:14px}
+.cb .b{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+/* 현황판 */
+.tower{flex:3 1 420px;background:var(--wood);color:var(--card);border-radius:20px;padding:24px;display:flex;gap:16px;justify-content:center;overflow:hidden}
+.tower svg{flex:none}
+.tower svg:first-child{position:relative;z-index:1}
+.marks{position:relative;width:170px;min-width:150px;height:500px;flex:0 1 170px}
+.marks div{position:absolute;left:0;transform:translateY(-50%);display:flex;flex-direction:column;line-height:1.3}
+.marks strong{font-size:14px;color:var(--cream);white-space:nowrap}
+.marks span{font-size:12px;color:var(--cream)}
+.marks .goal strong{color:var(--mustard);font-size:15px}
+.marks .now strong{color:var(--card);font-size:17px}
+.side{flex:2 1 340px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.rank{display:grid;grid-template-columns:72px 1fr 44px;gap:10px;align-items:center;width:100%;border:0;background:none;padding:4px 6px;margin:0 -6px;border-radius:10px;font:inherit;color:inherit;text-align:left;cursor:pointer;transition:background .15s}
+.rank:hover{background:var(--butter)}.rank:active{transform:scale(.99)}
+.rank span{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.log{border-top:1px solid var(--line);padding-top:14px;display:grid;grid-template-columns:64px 1fr;gap:14px}
+.log:first-of-type{border-top:0;padding-top:0}
+.log .cover{width:64px;height:92px}
+.log .note{white-space:pre-wrap;line-height:1.7;margin:8px 0 0;background:var(--paper);border-radius:12px;padding:10px 12px}
+.log .memo{margin:6px 0 0;font-size:14px;color:var(--sub)}
+.mrow{display:grid;grid-template-columns:44px 1fr 44px;gap:10px;align-items:center}.mrow .bar{height:16px}
+@media (max-width:560px){.log{grid-template-columns:48px 1fr;gap:10px}.log .cover{width:48px;height:70px}}
+.rank .bar{height:18px}
+.headline{font-size:30px}
+/* 학생 이름 고르기 */
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.name{min-height:52px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-weight:700}
+.name small{display:block;font-weight:400;color:var(--sub);font-size:12px}
+/* 선생님 메뉴 (왼쪽 메뉴 + 오른쪽 칸) */
+.adm{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start}
+.menu{flex:0 0 230px;padding:10px;display:flex;flex-direction:column;gap:2px}
+.mi{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 14px;border:0;border-radius:12px;background:none;font-weight:700;text-align:left;width:100%}
+.mi i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--line)}
+.mi span:first-of-type{flex:1}
+.mi[aria-current="page"]{background:var(--peach);color:#8E3A22}
+.mi[aria-current="page"] i{background:#C65D3B}
+.badge{flex:none;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#C65D3B;color:#FFFCF6;font-size:12px;display:inline-flex;align-items:center;justify-content:center}
+.pane{flex:1 1 420px;min-width:0;padding:0}
+.ph{display:flex;align-items:center;gap:10px;font-size:19px;padding:18px 22px;border-bottom:1px solid var(--line)}
+.ph i{width:9px;height:9px;border-radius:50%;background:#C65D3B}
+.pb{padding:20px 22px}
+.pb,.ph{animation:fadein .16s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+.item{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card)}
+.helpbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;border:0;background:none;padding:0 6px;font:inherit;font-size:14px;font-weight:700;color:var(--ink);cursor:pointer;border-radius:8px}
+.helpbtn .qm{width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--card);font-size:13px;font-weight:900;display:inline-flex;align-items:center;justify-content:center}
+.helpbtn:hover{text-decoration:underline}.helpbtn:focus-visible{outline:3px solid var(--mustard);outline-offset:1px}
+#nav .helpbtn.end{margin-left:8px}
+@media (max-width:640px){#nav{width:100%}#nav .helpbtn.end{margin-left:auto}}
+.menu .helpbtn{margin-top:10px;padding:8px 14px;justify-content:flex-start}
+.sheet.help{max-width:620px}
+.sheet.help section{border-top:1px solid var(--line);padding-top:10px}
+.sheet.help h3{font-size:16px;display:flex;align-items:center;gap:8px;margin:0 0 6px}
+.sheet.help h3 .num{width:24px;height:24px;border-radius:6px;background:var(--ink);color:var(--card);font-size:14px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.sheet.help ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px}
+.sheet.help li{font-size:14px;line-height:1.55}
+.textlink{min-height:44px;padding:0 6px;border:0;background:none;color:var(--sub);font-weight:700;border-radius:8px}
+summary{cursor:pointer;min-height:32px;border-radius:8px}
+/* 마우스를 올리거나 누를 때 */
+.btn,.mi,.name,.q,.found,.textlink,.brand,summary{transition:transform .08s ease,background-color .12s ease,box-shadow .12s ease,color .12s ease}
+.btn:hover:not(:disabled){background:#5A4232;box-shadow:0 3px 10px rgba(62,44,32,.22);transform:translateY(-1px)}
+.btn.line:hover:not(:disabled){background:var(--soft);box-shadow:0 3px 10px rgba(62,44,32,.12)}
+.btn:active:not(:disabled){transform:translateY(1px) scale(.98);box-shadow:none}
+.mi:hover{background:var(--soft)}
+.mi[aria-current="page"]:hover{background:#F3CDB4}
+.mi:active{transform:scale(.98)}
+.name:hover,.q:hover,.found:hover{background:var(--soft);border-color:var(--line2);box-shadow:0 3px 10px rgba(62,44,32,.12);transform:translateY(-1px)}
+.name:active,.q:active,.found:active{transform:translateY(1px) scale(.98);box-shadow:none}
+.textlink:hover{color:var(--ink);background:var(--soft)}
+.textlink:active{transform:scale(.97)}
+.brand:hover{background:var(--card);box-shadow:0 3px 10px rgba(62,44,32,.14);transform:translateY(-1px)}
+.brand:active{transform:translateY(1px) scale(.98);box-shadow:none;background:var(--soft)}
+.brand:focus-visible{outline:3px solid var(--mustard);outline-offset:1px}
+summary:hover{color:#8E3A22}
+.mi:focus-visible,.textlink:focus-visible,summary:focus-visible{outline:3px solid var(--mustard);outline-offset:1px}
+@media (prefers-reduced-motion:reduce){.pb,.ph{animation:none}.btn,.mi,.name,.q,.found,.textlink,.brand,summary{transition:none}.btn:hover,.name:hover,.q:hover,.found:hover,.brand:hover,.btn:active,.mi:active,.name:active,.q:active,.found:active,.brand:active{transform:none}}
+@media (max-width:760px){.menu{flex:1 1 100%;flex-direction:row;flex-wrap:wrap}.mi{width:auto;flex:1 1 44%}}
+/* 아래에서 올라오는 창 */
+.shade{position:fixed;inset:0;background:rgba(62,44,32,.55);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.sheet{background:var(--card);width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:24px 20px;display:flex;flex-direction:column;gap:12px}
+.q{min-height:44px;text-align:left;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.found{display:flex;gap:12px;align-items:center;text-align:left;width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.found img,.found .noimg{flex:0 0 34px;width:34px;height:46px;border-radius:3px;object-fit:cover;background:var(--soft)}
+.shade.mid{align-items:center;padding:16px}
+.qrbox{background:var(--card);border-radius:24px;padding:26px 28px;display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center;max-width:min(92vw,560px);max-height:94vh;overflow:auto}
+.qrimg{width:min(60vh,78vw,440px);height:auto;border-radius:12px;border:1px solid var(--line)}
+/* 목표 축하 */
+.conf{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:21}
+.conf i{position:absolute;top:-24px;width:12px;height:18px;border-radius:2px;animation:fall 2.6s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){.conf{display:none}}
+/* 인쇄: 독서기록장만 */
+#print{display:none}
+@media print{
+  body{background:#fff;color:#000}
+  .wrap,#modal,#toast{display:none!important}
+  #print{display:block;font-family:'Noto Sans KR','Malgun Gothic',sans-serif;font-size:11pt;line-height:1.5}
+  #print section{page-break-after:always;break-after:page}
+  #print section:last-child{page-break-after:auto;break-after:auto}
+  #print h1{font-family:'Gowun Batang',serif;font-size:20pt;margin:0 0 2pt}
+  #print .sum{margin:0 0 12pt;color:#333}
+  #print table{width:100%;border-collapse:collapse}
+  #print th,#print td{border:1px solid #888;padding:5pt 6pt;text-align:left;vertical-align:top}
+  #print th{background:#eee}
+  #print tr{break-inside:avoid;page-break-inside:avoid}
+  #print .n{white-space:pre-wrap;word-break:break-word}
+}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--card);padding:12px 18px;border-radius:12px;z-index:30;max-width:90vw;display:none}
+.foot{margin-top:28px;text-align:center;font-size:12px;color:var(--sub)}
+.note{white-space:pre-wrap;word-break:break-word;margin:0}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t td,table.t th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
+@media (max-width:560px){.headline{font-size:24px}.tower{padding:16px 10px;gap:8px}.marks{width:120px}.cmp{display:none}}
+</style>
+<script type="module" src="cloud/js/cloud.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <button class="brand" id="home" type="button" aria-label="처음 화면으로">
+      <img src="icons/icon.svg" alt="" width="46" height="46">
+      <span><b>Read Us! 리더스</b><small id="cls"></small></span>
+    </button>
+    <div class="row" id="nav"></div>
+  </div>
+  <main id="app" aria-live="polite"></main>
+  <p class="foot"><button class="textlink" type="button" id="inst">앱으로 설치하기</button><br>Made by 음악적체육인 · 리더스 <span id="ver"></span></p>
+<div id="print"></div>
+</div>
+<div id="modal"></div>
+<script src="lib/qrcode.js"></script>
+<script src="demo.js"></script>
+<div id="toast" role="status"></div>
+<script>
+'use strict';
+var TEMPLATE_URL = 'https://docs.google.com/spreadsheets/d/1i-lr4aewTmhj4eJ-hfXgjxaPzflmMyLMn-aqUepZjls/copy';   // 껍데기가 들어 있는 견본 시트 (사본 만들기)
+// 주소에 ?demo 가 붙으면 설치 없이 둘러보는 미리보기 — 지어낸 학급을 이 브라우저 안에서만 돌림 (demo.js)
+var DEMO = new URLSearchParams(location.search).has('demo');
+var APP = { version: '2.0.0', cloud: true, requiredShell: 1, latestShell: 2, s: '', ping: null, settings: null, relay: '', token: '', me: null };
+
+/* ---------- 작은 도구 ---------- */
+function $(sel, root) { return (root || document).querySelector(sel); }
+function esc(v) { return String(v === null || v === undefined ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function toast(msg) { var t = $('#toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(toast._t); toast._t = setTimeout(function () { t.style.display = 'none'; }, 3200); }
+function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+function todayStr() { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function dueText(due) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(due || '')) return '';
+  var p = due.split('-').map(Number), d = new Date(p[0], p[1] - 1, p[2]), t = new Date(); t.setHours(0, 0, 0, 0);
+  var left = Math.round((d - t) / 86400000), day = '일월화수목금토'[d.getDay()];
+  var base = p[1] + '월 ' + p[2] + '일(' + day + ')까지';
+  return left > 0 ? base + ' · ' + left + '일 남음' : left === 0 ? base + ' · 오늘까지' : base;
+}
+// 견본 시트의 사본은 이름 끝에 '의 사본'이 붙으므로 화면에서는 떼고 보여 줌
+function classTitle(t) { return String(t || '').replace(/\s*의 사본(\s*\(\d+\))?\s*$/, '').replace(/^Copy of\s+/i, '').trim(); }
+// 책 한 권 = 실제 두께쯤인 2cm 로 쌓음 (눕혀 쌓은 그림과 맞게). 껍데기가 알려 주는 옛 값(30)은 쓰지 않음
+var BOOK_CM = 2;
+function hText(cm) {
+  if (cm < 100) return Math.round(cm) + 'cm';
+  if (cm < 1000) { var m = Math.floor(cm / 100), r = Math.round(cm - m * 100); return r ? m + 'm ' + r + 'cm' : m + 'm'; }
+  if (cm < 100000) return (Math.round(cm / 10) / 10) + 'm';
+  return (Math.round(cm / 1000) / 100) + 'km';
+}
+function heightText(count) { return hText(count * BOOK_CM); }
+
+/* ---------- 학교 시트(껍데기)와 주고받기 ---------- */
+async function rpcOnce(fn, args) {
+  if (DEMO) return READUS_DEMO.call(fn, args);
+  return window.RUCLOUD.call(fn, args);   // 리더스 2: 학교 시트 대신 파이어베이스
+  var res = await fetch(APP.s, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: fn, args: args || [] }) });
+  if (!res.ok) { var e = new Error('학교 시트와 연결이 잠시 끊겼어요. (' + res.status + ')'); e.retry = true; throw e; }
+  var out = await res.json();
+  if (!out.ok) throw new Error(out.error || '요청을 처리하지 못했어요.');
+  return out.result;
+}
+async function rpc(fn, args) {
+  try { return await rpcOnce(fn, args); }
+  catch (e) {
+    if (!(e.retry || e instanceof TypeError)) throw e;
+    await sleep(1500);
+    try { return await rpcOnce(fn, args); } catch (e2) { throw (e2 instanceof TypeError) ? new Error('학교 시트와 연결하지 못했어요. 인터넷을 확인해 주세요.') : e2; }
+  }
+}
+async function guard(fn) { try { return await fn(); } catch (e) { toast(e.message || String(e)); return undefined; } }
+
+/* ---------- 사용 안내 (휘슬과 같은 방식: 어느 화면에서나 "? 사용 안내") ---------- */
+var HELP = [
+  ['학생 들어오게 하기 (선생님)', ['위쪽 "접속 QR"을 크게 띄우고 학생 휴대폰으로 찍게 해요. 학생은 로그인하지 않아요.', 'QR 안에 학생 이름을 여는 열쇠가 들어 있어요. 학급 밖으로 퍼졌다면 선생님 메뉴 → 공간 관리에서 "새 QR 만들기"를 눌러요.']],
+  ['학생 등록 · 비밀번호', ['학생 등록에 "학년 반 번호 이름"을 한 줄에 한 명씩 붙여 넣습니다. 다섯째 칸에 비밀번호를 같이 넣을 수 있어요.', '학생 관리에서 학생마다 비밀번호를 정하거나, 없는 학생을 한꺼번에 1234로 정합니다.', '비밀번호를 잊은 학생은 학생 관리에서 새로 정해 주면 됩니다.']],
+  ['책 기록하기 (학생)', ['"책 기록하기" → 내 이름 → (비밀번호) 순서로 들어갑니다.', '책 찾기에 제목을 넣으면 지은이·출판사·표지가 채워집니다. 없으면 직접 적어도 돼요.', '감상을 적고 "선생님께 보내기". 선생님이 정한 기준보다 짧으면 한 번 더 생각해 볼 질문이 나오지만, 그대로 보낼 수도 있습니다.']],
+  ['승인 · 다시 써 오기 (선생님)', ['기록 승인에서 감상을 읽고 승인하면 책탑에 한 권(2cm)이 쌓입니다.', '"다시 써 오기"로 돌려보내며 한마디를 남길 수 있어요. 학생이 감상을 고쳐 다시 보냅니다.', '"모두 승인"으로 대기 중인 기록을 한꺼번에 승인할 수도 있습니다.']],
+  ['우리 반 책탑 현황판', ['승인된 책만 쌓입니다. 의자 → 책상 → 내 키(학년 평균) → 교실 문 → 교실 천장 → 학교 → 아파트 순으로 목표가 올라가요.', '"내 키"는 선생님 메뉴 → 현황판 · 주소에서 고른 학년의 평균 키입니다.']],
+  ['내 독서기록장 (학생)', ['현황판 "친구들이 쌓은 책"에서 내 이름을 누르고 비밀번호를 넣으면 열립니다. 책 기록 화면의 "내 독서기록장" 단추로도 들어가요.', '그동안 쓴 책과 감상, 선생님이 남긴 말, 달마다 쌓은 책을 볼 수 있습니다.']],
+  ['학급 도서 · 감상 기준', ['학급 도서에 함께 읽을 책과 기한을 정하면 현황판과 학생 화면에 몇 명이 읽었는지 나옵니다.', '감상 기준에서 문장 수·글자 수와 생각 질문을 정합니다. 기준은 안내일 뿐, 보내기를 막지 않아요.']],
+  ['함께 쓰는 선생님 · 다른 기기 (선생님)', ['선생님은 구글 로그인으로 들어와요. 공간 관리에서 "초대 코드 만들기"로 다른 선생님을 초대해요.', '새 기기에서 처음 열 때는 공간 비밀번호를 한 번 넣어요. 공간 비밀번호를 잊었으면 그 칸에 복구 코드를 넣어요.']],
+  ['인쇄 · 내려받기 · 새 학년', ['독서 기록에서 학생마다 한 쪽씩 독서기록장을 인쇄하거나 PDF로 저장합니다.', '공간 관리에서 "엑셀 파일로 받기"·"백업 파일로 받기"로 기록을 내려받아 두세요.', '새 학년이 되면 새 학년 · 초기화에서 책 기록을 모두 지울 수 있습니다. 학생 명단과 학급 도서는 남아요.']]
+];
+function helpBtn(cls) { return '<button class="helpbtn' + (cls ? ' ' + cls : '') + '" type="button" data-help><span class="qm" aria-hidden="true">?</span>사용 안내</button>'; }
+function showHelp() {
+  $('#modal').innerHTML = '<div class="shade mid"><div class="sheet help" role="dialog" aria-label="사용 안내"><div class="row" style="justify-content:space-between"><h2 style="margin:0">리더스 간략 사용법</h2><button class="btn line small" type="button" id="hlx">닫기</button></div>' +
+    HELP.map(function (h, i) { return '<section><h3><span class="num">' + (i + 1) + '</span>' + esc(h[0]) + '</h3><ul>' + h[1].map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></section>'; }).join('') +
+    (DEMO ? '' : '<a class="btn line" href="' + location.origin + location.pathname + '?demo" target="_blank" rel="noopener">지어낸 학급으로 미리 눌러 보기</a>') +
+    '<button class="btn wide" type="button" id="hlo">확인</button></div></div>';
+  function close() { $('#modal').innerHTML = ''; }
+  $('#hlx').onclick = close; $('#hlo').onclick = close;
+  $('.shade').onclick = function (ev) { if (ev.target === ev.currentTarget) close(); };
+  $('#hlx').focus();
+}
+document.addEventListener('click', function (ev) { if (ev.target.closest('[data-help]')) { ev.preventDefault(); showHelp(); } });
+document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && $('.sheet.help')) $('#modal').innerHTML = ''; });
+
+/* ---------- 화면 바꾸기 ---------- */
+var VIEWS = {};
+function go(view) { if (location.hash !== '#' + view) location.hash = view; else render(); }
+function render() {
+  var v = (location.hash || '#home').slice(1);
+  if (!VIEWS[v]) v = 'home';
+  if (v === 'home') APP.after = '';
+  $('#modal').innerHTML = '';
+  var nav = $('#nav');
+  nav.innerHTML = v === 'home'
+    ? '<button class="btn line" type="button" id="qr">접속 QR</button><button class="btn" type="button" data-go="student">책 기록하기</button><button class="btn line" type="button" data-go="admin">선생님</button>' + helpBtn('end')
+    : (v === 'admin' && APP.token) ? '' : '<button class="btn line" type="button" data-go="home">현황판</button>' + helpBtn('end');
+  if ($('#qr')) $('#qr').onclick = showQr;
+  VIEWS[v]();
+}
+document.addEventListener('click', function (ev) {
+  var b = ev.target.closest('[data-go]');
+  if (b) { ev.preventDefault(); if (b.getAttribute('data-go') === 'admin') ADMIN.tab = 'approve'; go(b.getAttribute('data-go')); }   // 선생님 화면은 늘 승인 탭부터
+});
+$('#home').addEventListener('click', function () { go('home'); });
+window.addEventListener('hashchange', render);
+
+/* ---------- 접속 QR (학생 휴대폰으로 찍어 바로 들어오기) ---------- */
+function studentLink() { return APP.stuLink || ''; }
+function qrSvg(text) {
+  if (typeof qrcode !== 'function') return '';
+  var q = qrcode(0, 'M'); q.addData(text); q.make();
+  var n = q.getModuleCount(), m = 3, d = '';
+  for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (q.isDark(r, c)) d += 'M' + (c + m) + ' ' + (r + m) + 'h1v1h-1z';
+  return '<svg class="qrimg" viewBox="0 0 ' + (n + m * 2) + ' ' + (n + m * 2) + '" role="img" aria-label="접속 QR" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#FFFFFF"/><path d="' + d + '" fill="#3E2C20"/></svg>';
+}
+function showQr() {
+  var link = studentLink(), svg = qrSvg(link);
+  $('#modal').innerHTML = '<div class="shade mid" id="qrs"><div class="qrbox" role="dialog" aria-labelledby="qrt"><h2 id="qrt">' + esc(classTitle($('#cls').textContent) || '우리 반') + ' 리더스에 들어오기</h2><p style="margin:0">휴대폰 카메라로 찍으면 바로 이름 고르는 화면이 열려요.</p>' +
+    (svg || '<p class="muted">QR을 만들 도구를 불러오지 못했어요. 새로 고친 뒤 다시 눌러 주세요.</p>') +
+    '<div class="row" style="justify-content:center"><button class="btn line" type="button" id="qrc">주소 복사</button><button class="btn" type="button" id="qrx">닫기</button></div></div></div>';
+  $('#qrx').onclick = function () { $('#modal').innerHTML = ''; };
+  $('#qrs').onclick = function (ev) { if (ev.target === ev.currentTarget) $('#modal').innerHTML = ''; };
+  $('#qrc').onclick = function () { (navigator.clipboard ? navigator.clipboard.writeText(link) : Promise.reject()).then(function () { toast('주소를 복사했어요.'); }, function () { toast('주소 복사가 안 되는 기기예요. 선생님 메뉴의 주소 칸을 이용해 주세요.'); }); };
+  $('#qrx').focus();
+}
+
+/* ---------- 책탑 그림 ---------- */
+var BOOKC = ['#D2604A', '#E39A4A', '#E8B84E', '#5E9C8A', '#7E9BB8', '#B8566B', '#F2E6D0'];
+function rng(seed) { var a = seed >>> 0; return function () { a = (a + 0x6D2B79F5) | 0; var t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+// fill: 0~1 (다음 목표까지 얼마나 찼는지), exact: 책이 적을 때 실제 권수(한 권이 그림 한 권)
+// 책 그림 12권(img/books/b01~b12.webp) — [앞면이 시작되는 높이 비율, 앞면이 끝나는 높이 비율, 앞면 두께÷너비]
+var BOOKS = [[0.175,1.0,0.1444],[0.33,0.968,0.0877],[0.35,0.994,0.0648],[0.213,0.996,0.1293],[0.153,0.721,0.133],[0.215,0.985,0.1275],[0.347,0.994,0.0704],[0.234,0.996,0.1164],[0.188,0.984,0.1517],[0.296,0.994,0.0774],[0.181,1.0,0.1508],[0.167,0.996,0.1452]];
+function towerSvg(fill, exact) {
+  var W = 210, H = 500, fillPx = Math.max(0, Math.min(1, fill)) * H, r = rng(23);
+  var list = [], sum = 0, p1 = -1, p2 = -1;
+  function next() { var i; do { i = Math.floor(r() * BOOKS.length); } while (i === p1 || i === p2); p2 = p1; p1 = i; return i; }
+  if (exact) {   // 한 권이 그림 한 권 — 두꺼운 책·얇은 책이 섞이되 합은 정확히 맞춤
+    var ws = 0; for (var e = 0; e < exact; e++) { var bi = next(), wg = Math.pow(BOOKS[bi][2], 0.6); list.push({ i: bi, g: wg }); ws += wg; }
+    list.forEach(function (b) { b.h = fillPx * b.g / ws; });
+  } else {
+    while (fillPx - sum >= 12) { var bj = next(), hh = Math.min(Math.max(14, Math.min(26, 176 * BOOKS[bj][2])), fillPx - sum); if (fillPx - sum - hh < 12) hh = fillPx - sum; list.push({ i: bj, h: hh }); sum += hh; }
+    if (!list.length && fillPx > 0) list.push({ i: next(), h: Math.max(8, fillPx) });
+  }
+  var out = ['<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="우리 반 책탑" data-n="' + list.length + '"><line x1="0" y1="1" x2="' + W + '" y2="1" stroke="#E8B84E" stroke-width="2" stroke-dasharray="6 5"/>'];
+  var y = H;
+  list.forEach(function (b) {
+    var m = BOOKS[b.i], h = b.h; y -= h;
+    var w = Math.max(150, Math.min(194, h / m[2])), x = (W - w) / 2 + Math.floor(r() * 13) - 6;
+    x = Math.max(0, Math.min(W - w, x));
+    var ih = h / (m[1] - m[0]), iy = y - m[0] * ih, flip = r() < 0.4;
+    out.push('<image href="img/books/b' + (b.i < 9 ? '0' : '') + (b.i + 1) + '.webp" x="' + x.toFixed(1) + '" y="' + iy.toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + ih.toFixed(1) + '" preserveAspectRatio="none"' + (flip ? ' transform="matrix(-1 0 0 1 ' + (2 * x + w).toFixed(1) + ' 0)"' : '') + '/>');
+  });
+  out.push('</svg>');
+  return out.join('');
+}
+
+/* ---------- 목표와 비교 그림 ---------- */
+// 학년별 평균 키(cm): 교육부 2025년 학생 건강검사 표본통계의 남녀 평균을 반올림 (초2·초3·초5 는 발표된 학년 사이를 어림)
+var KID_CM = { '1': 122, '2': 128, '3': 134, '4': 140, '5': 146, '6': 153, 'm1': 159, 'm2': 163, 'm3': 166 };
+var GRADE_NAME = { '1': '1학년', '2': '2학년', '3': '3학년', '4': '4학년', '5': '5학년', '6': '6학년', 'm1': '중1', 'm2': '중2', 'm3': '중3' };
+function classGrade() { var g = APP.settings && APP.settings.extra && APP.settings.extra.grade; return KID_CM[g] ? String(g) : ''; }
+function goalsFor(grade) {
+  var kid = KID_CM[grade] || 140;
+  return [
+    { cm: 45, name: '의자', kind: 'chair', img: 'chair' }, { cm: 70, name: '책상', kind: 'desk', img: 'desk' },
+    { cm: kid, name: '내 키', sub: (GRADE_NAME[grade] || '초등학생') + ' 평균', kind: 'kid', img: 'kid' },
+    { cm: 200, name: '교실 문', kind: 'door', img: 'door' }, { cm: 300, name: '교실 천장', kind: 'room', img: 'room' },
+    { cm: 600, name: '학교 2층', kind: 'bld', floors: 2, img: 'school2' }, { cm: 1200, name: '학교 4층', kind: 'bld', floors: 4, img: 'school4' },
+    { cm: 3000, name: '아파트 10층', kind: 'bld', floors: 10, img: 'apt10' }, { cm: 7500, name: '아파트 25층', kind: 'bld', floors: 25, img: 'apt25' },
+    { cm: 24900, name: '63빌딩', kind: 'sky', img: 'b63' }, { cm: 55500, name: '롯데월드타워', kind: 'sky', img: 'lotte' },
+    { cm: 194700, name: '한라산', kind: 'mt', img: 'halla', crop: 1 }, { cm: 884900, name: '에베레스트', kind: 'mt', img: 'everest', crop: 1 }, { cm: 10000000, name: '우주', kind: 'space', img: 'space', crop: 1 }
+  ];
+}
+// 비교 그림(img/cmp/이름.webp) — 높이 500 으로 놓았을 때의 너비. 그림이 없는 목표(산·우주)는 아래에서 직접 그림
+var CMP_W = { lotte: 180, b63: 179, apt25: 130, apt10: 197, school4: 246, school2: 361, room: 152, door: 239, kid: 146, desk: 412, chair: 272, halla: 2182, everest: 964, space: 334 };
+function compareSvg(g) {
+  if (g.img && CMP_W[g.img] && g.crop) {   // 산·하늘처럼 아주 넓은 그림: 칸 너비에 맞춰 가운데를 보여 줌 (산은 옆으로 조금 좁혀 모양이 보이게)
+    var cw = 376, dw = Math.max(cw, Math.min(CMP_W[g.img], cw * 2)), dx = (cw - dw) / 2;
+    return '<svg class="cmp" width="' + cw + '" height="500" viewBox="0 0 ' + cw + ' 500" role="img" aria-label="비교 대상: ' + esc(g.name) + '" style="margin-left:-226px"><defs><linearGradient id="cmpf"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".16" stop-color="#fff"/><stop offset=".84" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="cmpm"><rect width="' + cw + '" height="500" fill="url(#cmpf)"/></mask></defs><image mask="url(#cmpm)" href="img/cmp/' + g.img + '.webp" x="' + dx + '" width="' + dw + '" height="500" preserveAspectRatio="' + (g.kind === 'space' ? 'xMidYMid slice' : 'none') + '"/></svg>';
+  }
+  if (g.img && CMP_W[g.img]) {   // 넓은 그림은 책탑 뒤로 겹쳐 놓음 (책을 그 앞에 쌓은 모습)
+    var iw = Math.min(CMP_W[g.img], 376), ov = Math.max(0, iw - 150);
+    return '<svg class="cmp" width="' + iw + '" height="500" viewBox="0 0 ' + iw + ' 500" role="img" aria-label="비교 대상: ' + esc(g.name) + '"' + (ov ? ' style="margin-left:-' + ov + 'px"' : '') + '><image href="img/cmp/' + g.img + '.webp" width="' + iw + '" height="500" preserveAspectRatio="none"/></svg>';
+  }
+  var W = 104, H = 500, o = ['<svg class="cmp" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="비교 대상: ' + esc(g.name) + '">'];
+  if (g.kind === 'bld') {
+    var bx = 6, bw = 78, dx = 14, dy = -7, top = 20, fh = (H - top) / g.floors;
+    o.push('<polygon points="' + (bx + bw) + ',' + top + ' ' + (bx + bw + dx) + ',' + (top + dy) + ' ' + (bx + bw + dx) + ',' + (H + dy) + ' ' + (bx + bw) + ',' + H + '" fill="#8F7B63"/><polygon points="' + bx + ',' + top + ' ' + (bx + bw) + ',' + top + ' ' + (bx + bw + dx) + ',' + (top + dy) + ' ' + (bx + dx) + ',' + (top + dy) + '" fill="#D9C7AB"/><rect x="' + bx + '" y="' + top + '" width="' + bw + '" height="' + (H - top) + '" fill="#B9A58C"/>');
+    for (var f = 0; f < g.floors; f++) {
+      var y = top + f * fh;
+      o.push('<rect x="' + bx + '" y="' + (y + fh - Math.min(3, fh * 0.12)).toFixed(1) + '" width="' + bw + '" height="' + Math.min(3, fh * 0.12).toFixed(1) + '" fill="#A08C72"/>');
+      for (var c = 0; c < 3; c++) {
+        var wh = Math.min(fh * 0.45, 46), dh = Math.min(fh * 0.7, 84);   // 층이 적은 건물은 창과 문이 길쭉해지지 않게
+        if (f === g.floors - 1 && c === 1) { o.push('<rect x="' + (bx + 29) + '" y="' + (y + fh - dh).toFixed(1) + '" width="20" height="' + dh.toFixed(1) + '" fill="#6E5847"/>'); continue; }
+        o.push('<rect x="' + (bx + 8 + c * 23) + '" y="' + (y + fh * 0.3).toFixed(1) + '" width="16" height="' + wh.toFixed(1) + '" rx="1" fill="' + (((f * 3 + c) % 4 === 1) ? '#FBEBC4' : '#6E5847') + '"/>');
+      }
+    }
+  } else if (g.kind === 'chair') {
+    W = 150; o[0] = o[0].replace('width="104"', 'width="150"').replace('0 0 104 ', '0 0 150 ');
+    o.push('<rect x="20" y="0" width="16" height="500" rx="6" fill="#8F7B63"/><rect x="20" y="20" width="16" height="150" rx="6" fill="#B9A58C"/><rect x="16" y="262" width="118" height="26" rx="8" fill="#B9A58C"/><rect x="112" y="288" width="16" height="212" rx="6" fill="#8F7B63"/><rect x="36" y="380" width="76" height="10" fill="#8F7B63"/>');
+  } else if (g.kind === 'desk') {
+    W = 170; o[0] = o[0].replace('width="104"', 'width="170"').replace('0 0 104 ', '0 0 170 ');
+    o.push('<rect x="4" y="0" width="162" height="30" rx="8" fill="#B9A58C"/><rect x="14" y="30" width="142" height="86" rx="4" fill="#8F7B63"/><rect x="26" y="52" width="118" height="10" rx="5" fill="#6E5847"/><rect x="18" y="116" width="16" height="384" rx="6" fill="#8F7B63"/><rect x="136" y="116" width="16" height="384" rx="6" fill="#8F7B63"/><rect x="34" y="420" width="102" height="10" fill="#8F7B63"/>');
+  } else if (g.kind === 'kid') {
+    W = 150; o[0] = o[0].replace('width="104"', 'width="150"').replace('0 0 104 ', '0 0 150 ');
+    o.push('<circle cx="75" cy="44" r="44" fill="#E9C9A6"/><path d="M31 44a44 44 0 0 1 88 0c-12-18-32-22-44-14c-14-8-34-4-44 14z" fill="#4E392B" stroke="#3E2C20" stroke-width="2"/><circle cx="60" cy="52" r="4" fill="#3E2C20"/><circle cx="90" cy="52" r="4" fill="#3E2C20"/><path d="M62 66q13 10 26 0" fill="none" stroke="#3E2C20" stroke-width="3" stroke-linecap="round"/>');
+    o.push('<rect x="64" y="84" width="22" height="18" fill="#E9C9A6"/><rect x="36" y="98" width="78" height="170" rx="22" fill="#E8B84E"/><rect x="14" y="106" width="24" height="150" rx="12" fill="#E8B84E"/><rect x="112" y="106" width="24" height="150" rx="12" fill="#E8B84E"/><circle cx="26" cy="262" r="12" fill="#E9C9A6"/><circle cx="124" cy="262" r="12" fill="#E9C9A6"/>');
+    o.push('<rect x="42" y="250" width="30" height="220" rx="12" fill="#5E7C9B"/><rect x="78" y="250" width="30" height="220" rx="12" fill="#5E7C9B"/><rect x="34" y="466" width="42" height="34" rx="12" fill="#3E2C20"/><rect x="74" y="466" width="42" height="34" rx="12" fill="#3E2C20"/>');
+  } else if (g.kind === 'door') {
+    // 문 높이 2m = 500px (너비는 칸에 맞춰 조금 좁게)
+    W = 170; o[0] = o[0].replace('width="104"', 'width="170"').replace('0 0 104 ', '0 0 170 ');
+    o.push('<rect x="0" y="0" width="170" height="500" fill="#8F7B63"/><rect x="8" y="8" width="154" height="492" fill="#B9A58C"/><rect x="28" y="40" width="70" height="130" rx="3" fill="#FBEBC4"/><rect x="24" y="250" width="122" height="220" rx="3" fill="none" stroke="#A08C72" stroke-width="4"/><circle cx="142" cy="268" r="7" fill="#6E5847"/>');
+  } else if (g.kind === 'room') {
+    // 교실 벽과 문: 500px = 3m 이므로 문은 높이 2m(333px)·너비 0.8m(132px)
+    W = 160; o[0] = '<svg class="cmp" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="비교 대상: ' + esc(g.name) + '">';
+    o.push('<rect x="0" y="0" width="160" height="500" fill="#5E4636"/><rect x="0" y="0" width="160" height="12" fill="#B9A58C"/><rect x="0" y="488" width="160" height="12" fill="#6E5847"/>');
+    o.push('<rect x="8" y="160" width="144" height="340" fill="#8F7B63"/><rect x="14" y="167" width="132" height="333" fill="#B9A58C"/>');
+    o.push('<rect x="32" y="192" width="56" height="96" rx="2" fill="#FBEBC4"/><rect x="26" y="330" width="108" height="150" rx="2" fill="none" stroke="#A08C72" stroke-width="3"/><circle cx="130" cy="345" r="5" fill="#6E5847"/>');
+    o.push('<rect x="96" y="124" width="50" height="22" rx="3" fill="#FBEBC4"/><rect x="104" y="133" width="34" height="4" rx="2" fill="#6E5847"/>');
+  } else if (g.kind === 'sky') {
+    o.push('<polygon points="52,0 70,70 76,500 28,500 34,70" fill="#B9A58C"/><polygon points="52,0 70,70 76,500 52,500" fill="#8F7B63"/>');
+    for (var i = 1; i < 16; i++) o.push('<rect x="30" y="' + (70 + i * 26) + '" width="44" height="3" fill="#6E5847" opacity=".5"/>');
+  } else if (g.kind === 'mt') {
+    o.push('<polygon points="52,0 104,500 0,500" fill="#7C8F6B"/><polygon points="52,0 104,500 52,500" fill="#5F7354"/><polygon points="52,0 70,170 58,150 50,180 42,150 34,170" fill="#FFFCF6"/>');
+  } else {
+    [[20, 40, 3], [70, 20, 2], [84, 110, 2.5], [14, 180, 2], [60, 240, 3], [90, 320, 2], [26, 380, 2.5], [72, 440, 2]].forEach(function (s) { o.push('<circle cx="' + s[0] + '" cy="' + s[1] + '" r="' + s[2] + '" fill="#FBEBC4"/>'); });
+    o.push('<circle cx="52" cy="110" r="24" fill="#E9DCC8"/><circle cx="62" cy="102" r="21" fill="#4E392B"/>');
+  }
+  o.push('</svg>');
+  return o.join('');
+}
+function goalFor(goals, cm) { for (var i = 0; i < goals.length; i++) if (cm < goals[i].cm) return i; return goals.length - 1; }
+
+/* ---------- 표지 ---------- */
+function coverHtml(b) {
+  if (b.cover) return '<button class="cvbtn" type="button" data-cv="' + esc(b.cover) + '" data-cvt="' + esc(b.title) + '" data-cvm="' + esc([b.author, b.publisher].filter(Boolean).join(' · ')) + '" aria-label="' + esc(b.title) + ' 표지 크게 보기"><img class="cover" src="' + esc(b.cover) + '" alt="" loading="lazy" referrerpolicy="no-referrer"></button>';
+  var n = 0, t = String(b.title || ''); for (var i = 0; i < t.length; i++) n = (n * 31 + t.charCodeAt(i)) >>> 0;
+  return '<div class="cover" style="background:' + BOOKC[n % (BOOKC.length - 1)] + '" aria-hidden="true">' + esc(t.slice(0, 12)) + '</div>';
+}
+// 표지를 누르면 크게 보기. 책 검색이 준 주소는 작은 그림(120x174)이라, 더 큰 그림이 있을 만한 주소들을 함께 불러 보고 가장 큰 것을 보여 줌
+function coverCandidates(u) {
+  u = String(u); var list = [], m = u.match(/[?&]fname=([^&]+)/);
+  if (m) { try { var orig = decodeURIComponent(m[1]).replace(/^http:/, 'https:'); if (/^https:\/\//.test(orig)) list.push(orig); } catch (e) {} }   // 줄이기 전 원본 그림
+  if (/\/thumb\/[A-Z]\d+x\d+/.test(u)) { list.push(u.replace(/\/thumb\/[A-Z]\d+x\d+(\.q\d+)?\//, '/thumb/R600x0.q90/')); list.push(u.replace(/\/thumb\/[A-Z]\d+x\d+(\.q\d+)?\//, '/thumb/R480x696.q85/')); }
+  list.push(u);
+  return list.filter(function (x, k) { return list.indexOf(x) === k; });
+}
+function showCover(src, title, meta) {
+  $('#modal').innerHTML = '<div class="shade mid" id="cvs"><div class="qrbox" role="dialog" aria-label="' + esc(title) + ' 표지"><img class="cvbig" id="cvi" alt="' + esc(title) + ' 표지" referrerpolicy="no-referrer"><strong style="font-size:18px">' + esc(title) + '</strong>' + (meta ? '<span class="muted">' + esc(meta) + '</span>' : '') + '<button class="btn" type="button" id="cvx">닫기</button></div></div>';
+  var img = $('#cvi'), best = 0;
+  function use(url, w, h) {
+    if (!document.body.contains(img) || w <= best) return;
+    best = w; img.src = url; img.style.height = 'min(62vh,' + Math.round(Math.min(560, h * 2)) + 'px)';   // 작은 그림은 두 배까지만 키움 (너무 흐려지지 않게)
+  }
+  coverCandidates(src).forEach(function (url) {
+    var t = new Image(); t.referrerPolicy = 'no-referrer';
+    t.onload = function () { use(url, t.naturalWidth, t.naturalHeight); };
+    t.src = url;
+  });
+  $('#cvx').onclick = function () { $('#modal').innerHTML = ''; };
+  $('#cvs').onclick = function (ev) { if (ev.target === ev.currentTarget) $('#modal').innerHTML = ''; };
+  $('#cvx').focus();
+}
+document.addEventListener('click', function (ev) {
+  var b = ev.target.closest('[data-cv]');
+  if (b) { ev.preventDefault(); showCover(b.getAttribute('data-cv'), b.getAttribute('data-cvt'), b.getAttribute('data-cvm')); }
+});
+function classBookCard(c, extra, cls) {
+  var pct = c.total ? Math.round(c.read / c.total * 100) : 0, due = dueText(c.due);
+  return '<div class="' + (cls || 'card') + ' cb">' + coverHtml(c) + '<div class="b"><strong>' + esc(c.title) + '</strong>' +
+    '<div class="row" style="gap:6px 10px"><span class="muted">' + esc([c.author, c.publisher].filter(Boolean).join(' · ')) + '</span>' + (due ? '<span class="pill" style="margin-left:auto">' + esc(due) + '</span>' : '') + '</div>' +
+    '<div class="bar" aria-hidden="true"><i style="width:' + pct + '%"></i></div><span>' + c.total + '명 중 <b>' + c.read + '명</b>이 읽고 기록했어요</span>' + (extra || '') + '</div></div>';
+}
+
+/* ---------- 현황판 (처음 화면) ---------- */
+VIEWS.home = async function () {
+  var app = $('#app');
+  app.innerHTML = '<p class="muted">우리 반 책탑을 불러오는 중이에요.</p>';
+  var d = await guard(function () { return rpc('getBoard'); });
+  if (!d) { app.innerHTML = '<div class="card"><p>학교 시트와 연결하지 못했어요.</p><button class="btn" type="button" id="again">다시 시도</button></div>'; $('#again').onclick = render; return; }
+  $('#cls').textContent = classTitle(d.title);
+  var goals = goalsFor(classGrade()), cm = d.total * BOOK_CM, gi = goalFor(goals, cm), goal = goals[gi], fill = Math.min(1, cm / goal.cm);
+  var left = Math.max(0, Math.ceil(goal.cm / BOOK_CM) - d.total);
+  var per = 500 / (goal.cm / BOOK_CM), exact = (per >= 12 && per <= 30 && d.total > 0 && cm < goal.cm) ? d.total : 0;   // 한 권이 12~30px 로 그려질 때만 한 권씩
+  function gname(g) { return esc(g.name) + ' · ' + hText(g.cm); }
+  var marks = '<div class="goal" style="top:0"><strong>' + gname(goal) + '</strong><span>' + (goal.sub ? esc(goal.sub) + ' · ' : '') + '다음 목표 · ' + Math.ceil(goal.cm / BOOK_CM) + '권</span></div>';
+  var nowTop = Math.max(10, (1 - fill) * 100), used = [0, nowTop];   // 목표 글자와 겹치지 않게 조금 아래로
+  marks += '<div class="now" style="top:' + nowTop.toFixed(1) + '%"><strong>지금 여기 · ' + hText(cm) + '</strong><span>' + d.total + '권</span></div>';
+  goals.slice(0, gi).reverse().forEach(function (g) {
+    var t = (1 - g.cm / goal.cm) * 100;
+    if (used.some(function (u) { return Math.abs(u - t) < 10; }) || t > 97) return;
+    used.push(t); marks += '<div style="top:' + t.toFixed(1) + '%"><strong>' + gname(g) + '</strong><span>지남</span></div>';
+  });
+  celebrate(d, cm, goals);
+  var side = '';
+  if (d.classBooks.length) side += '<h2 style="font-size:19px">우리 반이 함께 읽는 책</h2>' + d.classBooks.map(function (c) { return classBookCard(c); }).join('');
+  if (d.ranks) {
+    var max = Math.max.apply(null, d.ranks.map(function (r) { return r.count; }).concat([1]));
+    side += '<div class="card stack"><strong style="font-size:17px">친구들이 쌓은 책</strong>' + (d.ranks.length ? d.ranks.slice(0, 10).map(function (r, i) {
+      return '<button class="rank" type="button" data-rk="' + esc(r.name) + '" aria-label="' + esc(r.name) + '의 독서기록장 보기"><span>' + esc(r.name) + '</span><div class="bar" aria-hidden="true"><i style="width:' + Math.round(r.count / max * 100) + '%;background:' + BOOKC[i % 6] + '"></i></div><b>' + r.count + '권</b></button>';
+    }).join('') + (d.ranks.length > 10 ? '<span class="muted">그 외 ' + (d.ranks.length - 10) + '명</span>' : '') : '<span class="muted">아직 등록된 학생이 없어요.</span>') + '<span class="muted">선생님이 승인한 책만 쌓여요 · 이름을 누르면 내 독서기록장</span></div>';
+  }
+  if (d.recent.length) side += '<div class="card"><span class="muted">방금 쌓인 책</span><br><strong>' + esc(d.recent[0].title) + (d.recent[0].name ? ' · ' + esc(d.recent[0].name) : '') + '</strong></div>';
+  if (!side) side = '<div class="card"><strong>아직 쌓인 책이 없어요</strong><p class="muted">책을 읽고 "책 기록하기"로 첫 책을 올려 보세요.</p></div>';
+  app.innerHTML = '<div class="row" style="justify-content:space-between;margin-bottom:4px"><h1 class="headline">우리 반 책탑 ' + d.total + '권 · ' + hText(cm) + '</h1>' +
+    '<strong>' + (left > 0 ? esc(goal.name) + '까지 ' + left + '권 남았어요' : esc(goal.name) + '에 닿았어요') + '</strong></div><p class="muted" style="margin:0 0 14px">책 한 권을 ' + BOOK_CM + 'cm로 쌓아요</p>' +
+    '<div class="grid2"><div class="tower">' + towerSvg(fill, exact) + compareSvg(goal) + '<div class="marks">' + marks + '</div></div><div class="side">' + side + '</div></div>';
+  app.querySelectorAll('[data-rk]').forEach(function (btn) { btn.onclick = function () { openLog(btn.dataset.rk); }; });
+};
+
+/* ---------- 목표에 닿았을 때 축하 (기기마다 한 번) ---------- */
+function celebrate(d, cm, goals) {
+  var reached = goals.filter(function (g) { return cm >= g.cm; }).length, key = 'ru_goal2|' + APP.s, prev = null;
+  if (DEMO) return;   // 미리보기는 기기에 아무것도 남기지 않음
+  try { prev = localStorage.getItem(key); localStorage.setItem(key, String(reached)); } catch (e) { return; }
+  if (prev === null || reached <= Number(prev) || !reached) return;
+  var g = goals[reached - 1], next = goals[reached], conf = '';
+  for (var i = 0; i < 36; i++) conf += '<i style="left:' + (i * 2.8 + (i % 3)) + '%;background:' + BOOKC[i % 6] + ';animation-delay:' + ((i * 37) % 900) + 'ms;animation-duration:' + (2200 + (i * 53) % 1200) + 'ms"></i>';
+  setTimeout(function () {
+    if ((location.hash || '#home') !== '#home' || $('#modal').innerHTML) return;
+    $('#modal').innerHTML = '<div class="conf" aria-hidden="true">' + conf + '</div><div class="shade mid" id="cels"><div class="qrbox" role="dialog" aria-labelledby="celt"><span class="pill">목표 달성</span><h2 id="celt" style="font-size:28px">' + esc(g.name) + '에 닿았어요</h2><p style="margin:0;font-size:17px">우리 반이 함께 <b>' + d.total + '권</b>, ' + hText(cm) + '를 쌓았어요.</p>' +
+      (next ? '<p class="muted" style="margin:0">다음 목표는 ' + esc(next.name) + ' (' + hText(next.cm) + ')</p>' : '') + '<button class="btn" type="button" id="celx">좋아요</button></div></div>';
+    $('#celx').onclick = function () { $('#modal').innerHTML = ''; };
+    $('#cels').onclick = function (ev) { if (ev.target === ev.currentTarget) $('#modal').innerHTML = ''; };
+    $('#celx').focus();
+  }, 500);
+}
+
+/* ---------- 책 검색 (중계기) ---------- */
+async function searchBooks(q) {
+  if (DEMO) return READUS_DEMO.search(q);
+  var res = await fetch(APP.relay + (APP.relay.indexOf('?') < 0 ? '?' : '&') + 'q=' + encodeURIComponent(q));
+  var out = await res.json();
+  if (!out.ok) throw new Error(out.error || '책 검색이 안 돼요.');
+  return out.books || [];
+}
+function searchBox(prefix) {
+  if (!APP.relay) return '';
+  return '<label class="f" for="' + prefix + 'q">책 찾기 (없으면 아래에 직접 적어도 돼요)</label><div class="row" style="flex-wrap:nowrap"><input class="in" id="' + prefix + 'q" type="search" autocomplete="off"><button class="btn line small" type="button" id="' + prefix + 'find" style="white-space:nowrap">찾기</button></div><div class="stack" id="' + prefix + 'found" style="margin-top:8px"></div>';
+}
+function wireSearch(prefix, onPick) {
+  var q = $('#' + prefix + 'q'); if (!q) return;
+  async function run() {
+    var v = q.value.trim(); if (!v) return;
+    var box = $('#' + prefix + 'found'); box.innerHTML = '<span class="muted">찾는 중이에요.</span>';
+    try {
+      var list = await searchBooks(v);
+      box.innerHTML = list.length ? '' : '<span class="muted">찾은 책이 없어요. 아래에 직접 적어 주세요.</span>';
+      list.forEach(function (b) {
+        var el = document.createElement('button'); el.type = 'button'; el.className = 'found';
+        el.innerHTML = (b.cover ? '<img src="' + esc(b.cover) + '" alt="" referrerpolicy="no-referrer">' : '<span class="noimg"></span>') + '<span><strong>' + esc(b.title) + '</strong><br><span class="muted">' + esc([b.author, b.publisher].filter(Boolean).join(' · ')) + '</span></span>';
+        el.onclick = function () { box.innerHTML = ''; onPick(b); };
+        box.appendChild(el);
+      });
+    } catch (e) { box.innerHTML = '<span class="muted">' + esc(e.message) + '</span>'; }
+  }
+  $('#' + prefix + 'find').onclick = run;
+  q.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); run(); } });
+}
+
+/* ---------- 학생 화면 ---------- */
+function countNote(note, kind) {
+  if (kind === 'char') return note.replace(/\s/g, '').length;
+  return note.split(/[.!?。…\n]+/).filter(function (s) { return s.trim().length >= 2; }).length;
+}
+VIEWS.student = async function () {
+  var app = $('#app');
+  if (!APP.me) {
+    app.innerHTML = '<p class="muted">이름을 불러오는 중이에요.</p>';
+    var list = await guard(function () { return rpc('getStudentsPublic'); });
+    if (!list) return;
+    app.innerHTML = '<h1 style="font-size:24px;margin-bottom:12px">누구인가요?</h1>' + (list.length ? '<div class="names">' + list.map(function (s) {
+      return '<button class="name" type="button" data-id="' + esc(s.id) + '" data-lock="' + (s.lock ? 1 : 0) + '" data-name="' + esc(s.name) + '">' + esc(s.name) + '<small>' + esc(s.number) + '번</small></button>';
+    }).join('') + '</div>' : '<div class="card">아직 등록된 학생이 없어요. 선생님께 말씀드려 주세요.</div>');
+    app.querySelectorAll('.name').forEach(function (b) {
+      b.onclick = function () {
+        var id = b.dataset.id;
+        if (b.dataset.lock === '1') askPw({ id: id, name: b.dataset.name, lock: true }, APP.after);
+        else enter(id, '', b.dataset.name);
+      };
+    });
+    return;
+  }
+  var me = APP.me, d = await guard(function () { return rpc('getMyBooks', [me.id, me.pw]); });
+  if (!d) { APP.me = null; return; }
+  var cm = BOOK_CM, rule = APP.settings.rule;
+  var cbs = d.classBooks.map(function (c) {
+    var st = c.my === 'approved' ? '<span class="pill ok">읽었어요 · 승인됨</span>' : c.my === 'pending' ? '<span class="pill wait">읽었어요 · 승인 대기</span>' : '<button class="btn small" type="button" data-cb="' + esc(c.id) + '">다 읽었어요 · 감상 쓰기</button>';
+    return classBookCard(c, '<div>' + st + '</div>');
+  }).join('');
+  app.innerHTML =
+    '<div class="row" style="justify-content:space-between;margin-bottom:12px"><h1 style="font-size:24px">' + esc(d.student.name) + '의 책탑</h1><div class="row" style="gap:8px"><button class="btn small" type="button" data-go="mine">내 독서기록장</button><button class="btn line small" type="button" id="out">다른 사람으로</button></div></div>' +
+    '<div class="grid2"><div class="stack" style="flex:1 1 320px;min-width:0">' +
+    '<div class="card dark"><span class="muted">내가 쌓은 책탑</span><div style="font-size:28px;font-weight:900">' + d.approved + '권 · ' + heightText(d.approved, cm) + '</div>' + (d.pending ? '<span class="pill wait" style="color:#3E2C20">승인 대기 ' + d.pending + '권</span>' : '') + '</div>' +
+    (cbs ? '<h2 style="font-size:19px">우리 반이 함께 읽는 책</h2>' + cbs : '') +
+    '</div><div class="stack" style="flex:1 1 320px;min-width:0">' +
+    '<form class="card" id="rec"><strong style="font-size:17px">읽은 책 기록하기</strong><div id="cbnote"></div>' + searchBox('s') +
+    '<label class="f" for="t">책 제목</label><input class="in" id="t" maxlength="100" required autocomplete="off">' +
+    '<div class="row" style="flex-wrap:nowrap;gap:10px"><div style="flex:1"><label class="f" for="a">지은이</label><input class="in" id="a" maxlength="60" autocomplete="off"></div><div style="flex:1"><label class="f" for="p">출판사</label><input class="in" id="p" maxlength="60" autocomplete="off"></div></div>' +
+    '<label class="f" for="n">감상</label><textarea class="in" id="n" maxlength="2000"></textarea>' +
+    '<button class="btn wide" type="submit" style="margin-top:12px">선생님께 보내기</button></form>' +
+    '<div class="card stack"><strong style="font-size:17px">내 기록</strong>' + (d.books.length ? d.books.map(function (b) {
+      var p = b.status === 'approved' ? '<span class="pill ok">승인됨 +' + cm + 'cm</span>' : b.status === 'returned' ? '<span class="pill back">다시 써 오기</span>' : '<span class="pill wait">승인 대기</span>';
+      return '<div><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><span><strong>' + esc(b.title) + '</strong><br><span class="muted">' + esc([b.author, b.publisher].filter(Boolean).join(' · ')) + '</span></span>' + p + '</div>' +
+        (b.status === 'returned' ? '<p class="muted" style="margin:6px 0">' + esc(b.memo ? '선생님: ' + b.memo : '감상을 조금 더 써서 다시 보내 주세요.') + '</p><button class="btn line small" type="button" data-rw="' + esc(b.rid) + '">감상 고쳐 쓰기</button> ' : '') +
+        (b.status !== 'approved' && APP.ping.shell >= 2 ? '<button class="textlink" type="button" data-dm="' + esc(b.rid) + '">지우기</button>' : '') + '</div>';
+    }).join('') : '<span class="muted">아직 기록이 없어요.</span>') + '</div></div></div>';
+  var picked = { classBookId: '', cover: '' };
+  // 제목이 학급 도서와 같으면(빈칸·괄호 안 글자는 빼고 견줌) 단추를 누르지 않아도 '함께 읽는 책'으로 이어 줌
+  function sameBook(t) { return String(t || '').replace(/\([^)]*\)|\[[^\]]*\]/g, '').replace(/[\s·:,.!?~-]/g, '').toLowerCase(); }
+  function linkClassBook() {
+    var key = sameBook($('#t').value), c = key ? d.classBooks.filter(function (x) { return !x.my && sameBook(x.title) === key; })[0] : null;
+    picked.classBookId = c ? c.id : '';
+    if (c && !picked.cover) picked.cover = c.cover;
+    $('#cbnote').innerHTML = c ? '<span class="pill" style="margin-top:8px">함께 읽는 책</span>' : '';
+  }
+  $('#out').onclick = function () { APP.me = null; render(); };
+  wireSearch('s', function (b) { $('#t').value = b.title; $('#a').value = b.author; $('#p').value = b.publisher; picked.cover = b.cover; linkClassBook(); $('#n').focus(); });
+  app.querySelectorAll('[data-cb]').forEach(function (btn) {
+    btn.onclick = function () {
+      var c = d.classBooks.filter(function (x) { return x.id === btn.dataset.cb; })[0];
+      $('#t').value = c.title; $('#a').value = c.author; $('#p').value = c.publisher; picked.classBookId = c.id; picked.cover = c.cover;
+      $('#cbnote').innerHTML = '<span class="pill" style="margin-top:8px">함께 읽는 책</span>'; $('#n').focus(); $('#rec').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+  });
+  $('#t').addEventListener('input', function () { picked.cover = ''; linkClassBook(); });
+  app.querySelectorAll('[data-dm]').forEach(function (btn) {
+    btn.onclick = async function () {
+      if (!confirm('이 기록을 지울까요?')) return;
+      var ok = await guard(function () { return rpc('deleteMyBook', [me.id, me.pw, btn.dataset.dm]); });
+      if (ok) { toast('지웠어요.'); render(); }
+    };
+  });
+  app.querySelectorAll('[data-rw]').forEach(function (btn) {
+    btn.onclick = function () {
+      var b = d.books.filter(function (x) { return x.rid === btn.dataset.rw; })[0];
+      $('#modal').innerHTML = '<div class="shade"><form class="sheet" id="rwf"><h2>' + esc(b.title) + '</h2><label class="f" for="rwn">감상</label><textarea class="in" id="rwn" maxlength="2000" style="min-height:160px"></textarea><button class="btn wide" type="submit">다시 보내기</button><button class="btn line wide" type="button" id="rwx">취소</button></form></div>';
+      $('#rwn').value = b.note; $('#rwn').focus(); $('#rwx').onclick = function () { $('#modal').innerHTML = ''; };
+      $('#rwf').onsubmit = async function (ev) { ev.preventDefault(); var ok = await guard(function () { return rpc('rewriteBook', [me.id, me.pw, b.rid, $('#rwn').value]); }); if (ok) { toast('다시 보냈어요.'); render(); } };
+    };
+  });
+  async function send() {
+    var btn = $('#rec button[type=submit]'); btn.disabled = true;
+    var ok = await guard(function () { return rpc('addBook', [me.id, me.pw, { title: $('#t').value, author: $('#a').value, publisher: $('#p').value, note: $('#n').value, classBookId: picked.classBookId, cover: picked.cover }]); });
+    btn.disabled = false;
+    if (ok) { $('#modal').innerHTML = ''; toast('선생님께 보냈어요. 승인되면 책탑에 쌓여요.'); render(); }
+  }
+  $('#rec').onsubmit = function (ev) {
+    ev.preventDefault();
+    if (!$('#t').value.trim()) { toast('책 제목을 적어 주세요.'); return; }
+    var have = countNote($('#n').value, rule.kind);
+    if (!rule.on || have >= rule.min) { send(); return; }
+    var unit = rule.kind === 'char' ? '글자' : '문장';
+    $('#modal').innerHTML = '<div class="shade"><div class="sheet" role="dialog" aria-labelledby="ndt"><h2 id="ndt">보내기 전에 한 번 더</h2>' +
+      '<div style="background:var(--butter);border-radius:12px;padding:12px 14px"><span class="muted">선생님이 정한 감상 기준</span><br><strong>' + rule.min + unit + ' 이상 · 지금은 ' + have + unit + '이에요</strong></div>' +
+      (rule.questions.length ? '<strong style="font-size:14px">이런 이야기를 더 써 볼 수 있어요</strong>' + rule.questions.map(function (q, i) { return '<button class="q" type="button" data-q="' + i + '">' + esc(q) + '</button>'; }).join('') : '') +
+      '<button class="btn wide" type="button" id="more">조금 더 써 볼게요</button><button class="btn line wide" type="button" id="asis">이대로 보낼게요</button></div></div>';
+    function back() { $('#modal').innerHTML = ''; $('#n').focus(); }
+    $('#more').onclick = back; $('#asis').onclick = send;
+    $('#modal').querySelectorAll('[data-q]').forEach(function (qb) { qb.onclick = back; });
+  };
+};
+/* ---------- 내 독서기록장 (현황판에서 이름을 누르거나, 내 책탑에서 들어옴) ---------- */
+// 점퍼스와 같은 방식: 현황판에서 이름을 누르면 비밀번호를 묻고 본인 기록만 보여 줌
+async function openLog(name) {
+  if (APP.me && APP.me.name === name) { go('mine'); return; }
+  var list = await guard(function () { return rpc('getStudentsPublic'); });
+  if (!list) return;
+  var same = list.filter(function (s) { return s.name === name; });
+  if (same.length !== 1) { APP.me = null; APP.after = 'mine'; go('student'); return; }   // 같은 이름이 둘이면 번호를 보고 고르게
+  askPw(same[0], 'mine');
+}
+function askPw(st, after) {
+  $('#modal').innerHTML = '<div class="shade"><form class="sheet" id="pwf"><h2>' + esc(st.name) + (after === 'mine' ? '의 독서기록장' : '') + '</h2>' +
+    (st.lock ? (after === 'mine' ? '<p class="muted" style="margin:0">본인만 볼 수 있도록 비밀번호로 확인해요.</p>' : '') + '<label class="f" for="pw">비밀번호</label><input class="in" id="pw" type="password" autocomplete="off" inputmode="numeric">'
+      : '<p style="margin:0;background:var(--butter);border-radius:12px;padding:12px 14px">아직 비밀번호가 없어서 누구나 들어갈 수 있어요. 선생님께 비밀번호를 정해 달라고 해 주세요.</p>') +
+    '<button class="btn wide" type="submit">들어가기</button><button class="btn line wide" type="button" id="pwx">취소</button></form></div>';
+  if ($('#pw')) $('#pw').focus();
+  $('#pwx').onclick = function () { $('#modal').innerHTML = ''; };
+  $('#pwf').onsubmit = function (ev) { ev.preventDefault(); enter(st.id, $('#pw') ? $('#pw').value : '', st.name, after); };
+}
+VIEWS.mine = async function () {
+  var app = $('#app');
+  if (!APP.me) { APP.after = 'mine'; go('student'); return; }
+  app.innerHTML = '<p class="muted">기록장을 펴는 중이에요.</p>';
+  var me = APP.me, d = await guard(function () { return rpc('getMyBooks', [me.id, me.pw]); });
+  if (!d) { APP.me = null; go('student'); return; }
+  var list = d.books, filt = 'all';
+  function draw() {
+    var show = list.filter(function (b) { return filt === 'all' || b.status === filt; });
+    $('#logs').innerHTML = show.length ? show.map(function (b) {
+      var p = b.status === 'approved' ? '<span class="pill ok">승인됨</span>' : b.status === 'returned' ? '<span class="pill back">다시 써 오기</span>' : '<span class="pill wait">승인 대기</span>';
+      return '<div class="log">' + coverHtml(b) + '<div style="min-width:0"><div class="row" style="justify-content:space-between;flex-wrap:nowrap;align-items:flex-start;gap:8px"><span><strong style="font-size:17px">' + esc(b.title) + '</strong><br><span class="muted">' + esc([b.author, b.publisher].filter(Boolean).join(' · ')) + '</span></span>' + p + '</div>' +
+        '<span class="muted">' + esc(b.date || '') + '</span>' +
+        (b.note ? '<p class="note">' + esc(b.note) + '</p>' : '<p class="note muted">감상을 적지 않았어요.</p>') +
+        (b.memo ? '<p class="memo">선생님: ' + esc(b.memo) + '</p>' : '') + '</div></div>';
+    }).join('') : '<span class="muted">' + (list.length ? '여기에 해당하는 기록이 없어요.' : '아직 기록이 없어요. "책 기록하기"에서 첫 책을 올려 보세요.') + '</span>';
+    app.querySelectorAll('[data-ft]').forEach(function (x) { x.className = 'btn small' + (x.dataset.ft === filt ? '' : ' line'); });
+  }
+  // 달마다 쌓은 책 (승인된 책, 최근 6달)
+  var months = {}; list.forEach(function (b) { if (b.status === 'approved' && b.date) { var m = b.date.slice(0, 7); months[m] = (months[m] || 0) + 1; } });
+  var mk = Object.keys(months).sort().slice(-6), mmax = Math.max.apply(null, mk.map(function (k) { return months[k]; }).concat([1]));
+  var chart = mk.length ? '<div class="stack" style="gap:6px"><span class="muted">달마다 쌓은 책</span>' + mk.map(function (k, i) {
+    return '<div class="mrow"><span>' + Number(k.slice(5)) + '월</span><div class="bar"><i style="width:' + Math.round(months[k] / mmax * 100) + '%;background:' + BOOKC[i % 6] + '"></i></div><b>' + months[k] + '권</b></div>';
+  }).join('') + '</div>' : '';
+  app.innerHTML =
+    '<div class="row" style="justify-content:space-between;margin-bottom:12px"><h1 style="font-size:24px">' + esc(d.student.name) + '의 독서기록장</h1><div class="row" style="gap:8px"><button class="btn small" type="button" data-go="student">책 기록하기</button><button class="btn line small" type="button" id="out">나가기</button></div></div>' +
+    '<div class="grid2"><div class="stack" style="flex:1 1 260px;min-width:0">' +
+    '<div class="card dark"><span class="muted">내가 쌓은 책탑</span><div style="font-size:28px;font-weight:900">' + d.approved + '권 · ' + heightText(d.approved) + '</div>' + (d.pending ? '<span class="pill wait" style="color:#3E2C20">승인 대기 ' + d.pending + '권</span>' : '') + '</div>' +
+    (chart ? '<div class="card">' + chart + '</div>' : '') + '</div>' +
+    '<div class="card stack" style="flex:2 1 420px;min-width:0"><div class="row" style="justify-content:space-between"><strong style="font-size:17px">내가 쓴 기록 ' + list.length + '개</strong><div class="row" style="gap:6px">' +
+    [['all', '모두'], ['approved', '승인됨'], ['pending', '대기'], ['returned', '다시 쓰기']].map(function (f) { return '<button class="btn small line" type="button" data-ft="' + f[0] + '">' + f[1] + '</button>'; }).join('') +
+    '</div></div><div class="stack" id="logs"></div></div></div>';
+  $('#out').onclick = function () { APP.me = null; go('home'); };
+  app.querySelectorAll('[data-ft]').forEach(function (x) { x.onclick = function () { filt = x.dataset.ft; draw(); }; });
+  draw();
+};
+async function enter(id, pw, name, after) {
+  var ok = await guard(function () { return rpc('getMyBooks', [id, pw]); });
+  if (!ok) return;
+  APP.me = { id: id, pw: pw, name: name || (ok.student && ok.student.name) || '' }; $('#modal').innerHTML = '';
+  var to = after || APP.after; APP.after = '';
+  if (to) go(to); else render();
+}
+
+/* ---------- 선생님 메뉴 ---------- */
+var ADMIN = { tab: 'approve', data: null };
+var ADMIN_MENU = [['approve', '기록 승인'], ['records', '독서 기록'], ['class', '학급 도서'], ['students', '학생 관리'], ['register', '학생 등록'], ['rule', '감상 기준'], ['board', '현황판 · 주소'], ['space', '공간 관리'], ['pw', '새 학년 · 초기화'], ['log', '업데이트 내역']];
+function adminOut() { APP.token = ''; try { sessionStorage.removeItem('ru_token|' + APP.s); } catch (e) {} }
+VIEWS.admin = async function () {
+  var app = $('#app');
+  if (!APP.token) {
+    if (!DEMO) return window.RUCLOUD.adminLogin();   // 리더스 2: 이 공간의 선생님(구글 로그인)이면 비밀번호 없이
+    app.innerHTML = '<form class="card" id="lg" style="max-width:420px;margin:0 auto"><h1 style="font-size:22px">선생님 로그인</h1><label class="f" for="apw">비밀번호</label><input class="in" id="apw" type="password" autocomplete="current-password"><button class="btn wide" type="submit" style="margin-top:12px">들어가기</button><p class="muted">처음 비밀번호는 1234 입니다. 들어간 뒤 선생님 메뉴에서 바꿔 주세요.</p></form>';
+    $('#apw').focus();
+    $('#lg').onsubmit = async function (ev) {
+      ev.preventDefault();
+      var r = await guard(function () { return rpc('verifyAdminPassword', [$('#apw').value]); });
+      if (!r) return;
+      if (!r.ok) { toast(r.message); return; }
+      APP.token = r.token; APP.pwDefault = !!r.isDefault; try { sessionStorage.setItem('ru_token|' + APP.s, r.token); } catch (e) {}
+      render();
+    };
+    return;
+  }
+  var d = await guard(function () { return rpc('getAllDataAdmin', [APP.token]); });
+  if (!d) { adminOut(); render(); return; }
+  ADMIN.data = d; ADMIN.at = Date.now(); APP.settings = d.settings; APP.ping.shell = d.shell;
+  if (d.shell >= 2 && !classGrade() && d.students.length) {   // 학년을 아직 안 골랐으면 명단에서 가장 많은 학년으로 맞춰 둠
+    var tally = {}; d.students.forEach(function (st) { if (KID_CM[st.grade]) tally[st.grade] = (tally[st.grade] || 0) + 1; });
+    var top = Object.keys(tally).sort(function (a, b) { return tally[b] - tally[a]; })[0];
+    if (top) { try { APP.settings = d.settings = await rpc('setSettings', [APP.token, { extra: { grade: top } }]); } catch (e) {} }
+  }
+  $('#cls').textContent = classTitle(d.settings.className || d.sheetName || APP.ping.title);
+  drawAdmin();
+};
+// 메뉴를 누를 때는 시트에 다시 묻지 않고, 받아 둔 자료로 바로 그림 (끊기지 않게)
+function drawAdmin() {
+  var app = $('#app'), d = ADMIN.data;
+  var pend = d.books.filter(function (b) { return b.status === 'pending'; });
+  if (!ADMIN_TABS[ADMIN.tab]) ADMIN.tab = 'approve';
+  var label = ADMIN_MENU.filter(function (m) { return m[0] === ADMIN.tab; })[0][1];
+  app.innerHTML = '<div class="row" style="justify-content:space-between"><button class="textlink" type="button" data-go="home">← 현황판으로</button><button class="textlink" type="button" id="lo">로그아웃</button></div>' +
+    '<h1 style="font-size:26px;margin:6px 0 16px">선생님 메뉴</h1><div class="adm"><nav class="menu card" aria-label="선생님 메뉴">' +
+    ADMIN_MENU.map(function (m) {
+      var badge = m[0] === 'approve' && pend.length ? '<span class="badge">' + pend.length + '</span>' : ((m[0] === 'pw' && APP.pwDefault) || (m[0] === 'log' && d.shell < APP.latestShell) ? '<span class="badge">!</span>' : '');
+      return '<button class="mi" type="button" data-tab="' + m[0] + '"' + (ADMIN.tab === m[0] ? ' aria-current="page"' : '') + '><i aria-hidden="true"></i><span>' + m[1] + '</span>' + badge + '</button>';
+    }).join('') + helpBtn() + '</nav><section class="card pane"><h2 class="ph"><i aria-hidden="true"></i>' + esc(ADMIN.tab === 'approve' ? '기록 승인 · 대기 ' + pend.length + '건' : label) + '</h2><div class="pb" id="pane"></div></section></div>';
+  app.querySelectorAll('[data-tab]').forEach(function (b) {
+    b.onclick = function () {
+      if (ADMIN.tab === b.dataset.tab) return;
+      if (b.dataset.tab === 'space') { go('space'); return; }   // 리더스 2: 공간 관리는 따로 된 화면
+      ADMIN.tab = b.dataset.tab; $('#modal').innerHTML = ''; drawAdmin();
+      var mi = $('.mi[aria-current="page"]'); if (mi) mi.focus({ preventScroll: true });
+      if (ADMIN.tab === 'approve' && Date.now() - ADMIN.at > 60000) refreshAdminQuietly();   // 기록 승인은 조용히 새 기록을 확인
+    };
+  });
+  $('#lo').onclick = function () { adminOut(); go('home'); };
+  ADMIN_TABS[ADMIN.tab]($('#pane'), d, pend);
+}
+async function refreshAdminQuietly() {
+  try {
+    var d = await rpc('getAllDataAdmin', [APP.token]);
+    var before = ADMIN.data.books.filter(function (b) { return b.status === 'pending'; }).length, now = d.books.filter(function (b) { return b.status === 'pending'; }).length;
+    ADMIN.data = d; ADMIN.at = Date.now(); APP.settings = d.settings;
+    if (before !== now && location.hash === '#admin' && ADMIN.tab === 'approve' && !$('#modal').innerHTML) drawAdmin();
+  } catch (e) {}
+}
+// 기록 고치기 (선생님) — 제목 오타 등
+function editBook(b) {
+  $('#modal').innerHTML = '<div class="shade"><form class="sheet" id="edf"><h2>기록 고치기</h2><label class="f" for="edt">책 제목</label><input class="in" id="edt" maxlength="100" required autocomplete="off"><div class="row" style="flex-wrap:nowrap;gap:10px"><div style="flex:1"><label class="f" for="eda">지은이</label><input class="in" id="eda" maxlength="60" autocomplete="off"></div><div style="flex:1"><label class="f" for="edp">출판사</label><input class="in" id="edp" maxlength="60" autocomplete="off"></div></div><label class="f" for="edd">읽은 날</label><input class="in" id="edd" type="date"><label class="f" for="edn">감상</label><textarea class="in" id="edn" maxlength="2000" style="min-height:140px"></textarea><button class="btn wide" type="submit">저장</button><button class="btn line wide" type="button" id="edx">취소</button></form></div>';
+  $('#edt').value = b.title; $('#eda').value = b.author; $('#edp').value = b.publisher; $('#edd').value = b.date; $('#edn').value = b.note;
+  $('#edt').focus(); $('#edx').onclick = function () { $('#modal').innerHTML = ''; };
+  $('#edf').onsubmit = function (ev) { ev.preventDefault(); act('updateBookAdmin', [b.rid, { title: $('#edt').value, author: $('#eda').value, publisher: $('#edp').value, date: $('#edd').value, note: $('#edn').value }], '고쳤어요.'); };
+}
+// 독서기록장 인쇄: 승인된 기록만, 학생마다 한 쪽씩
+function printRecords(d, students) {
+  var cm = BOOK_CM, cls = classTitle($('#cls').textContent), html = '';
+  students.forEach(function (s) {
+    var list = d.books.filter(function (b) { return b.sid === s.id && b.status === 'approved'; });
+    html += '<section><h1>' + esc(s.name) + '의 독서기록장</h1><p class="sum">' + esc(cls) + ' · ' + esc(s.grade) + '학년 ' + esc(s.cls) + '반 ' + esc(s.number) + '번 · 모두 ' + list.length + '권 (책탑 ' + heightText(list.length, cm) + ')</p>' +
+      (list.length ? '<table><thead><tr><th style="width:6%">번호</th><th style="width:13%">읽은 날</th><th style="width:27%">책</th><th>감상</th></tr></thead><tbody>' + list.map(function (b, i) {
+        return '<tr><td>' + (i + 1) + '</td><td>' + esc(b.date) + '</td><td><b>' + esc(b.title) + '</b><br>' + esc([b.author, b.publisher].filter(Boolean).join(' · ')) + '</td><td class="n">' + esc(b.note) + '</td></tr>';
+      }).join('') + '</tbody></table>' : '<p>아직 승인된 기록이 없어요.</p>') + '</section>';
+  });
+  $('#print').innerHTML = html;
+  window.print();
+}
+function stuName(d, sid) { var s = d.students.filter(function (x) { return x.id === sid; })[0]; return s ? s.number + '번 ' + s.name : '(지워진 학생)'; }
+async function act(fn, args, msg) { var r = await guard(function () { return rpc(fn, [APP.token].concat(args)); }); if (r) { if (msg) toast(msg); render(); } return r; }
+var ADMIN_TABS = {
+  approve: function (el, d, pend) {
+    var rule = d.settings.rule, unit = rule.kind === 'char' ? '글자' : '문장';
+    el.innerHTML = (pend.length ? '<div class="row" style="justify-content:flex-end;margin-bottom:12px"><button class="btn" type="button" id="all">모두 승인</button></div><div class="stack">' + pend.map(function (b) {
+        var short = rule.on && countNote(b.note, rule.kind) < rule.min;
+        return '<div class="item stack" data-rid="' + esc(b.rid) + '"><div class="row" style="justify-content:space-between"><strong style="font-size:17px">' + esc(b.title) + '</strong><span class="muted">' + esc(stuName(d, b.sid)) + ' · ' + esc(b.date) + '</span></div>' +
+          '<span class="muted">' + esc([b.author, b.publisher].filter(Boolean).join(' · ')) + (b.classBookId ? ' · 함께 읽는 책' : '') + '</span><p class="note">' + (b.note ? esc(b.note) : '<span class="muted">(감상을 적지 않았어요)</span>') + '</p>' +
+          (short ? '<div><span class="pill wait">기준보다 짧음 (' + rule.min + unit + ' 이상)</span></div>' : '') +
+          '<div class="row"><button class="btn small" type="button" data-ok>승인 (+1권)</button><button class="btn line small" type="button" data-back>다시 써 오기</button>' + (d.shell >= 2 ? '<button class="btn line small" type="button" data-ed>고치기</button>' : '') + '<button class="btn line small" type="button" data-del>지우기</button></div></div>';
+      }).join('') + '</div>' : '<p class="muted">기다리는 기록이 없어요.</p>');
+    if (pend.length) $('#all').onclick = function () { act('approveBooks', [pend.map(function (b) { return b.rid; })], pend.length + '권을 승인했어요.'); };
+    el.querySelectorAll('[data-rid]').forEach(function (card) {
+      var rid = card.dataset.rid;
+      $('[data-ok]', card).onclick = function () { act('approveBooks', [[rid]], '승인했어요.'); };
+      if ($('[data-ed]', card)) $('[data-ed]', card).onclick = function () { editBook(pend.filter(function (b) { return b.rid === rid; })[0]); };
+      $('[data-del]', card).onclick = function () { if (confirm('이 기록을 지울까요? 되돌릴 수 없어요.')) act('deleteBook', [rid], '지웠어요.'); };
+      $('[data-back]', card).onclick = function () {
+        $('#modal').innerHTML = '<div class="shade"><form class="sheet" id="bk"><h2>다시 써 오기</h2><label class="f" for="memo">아이에게 남길 말 (비워 두어도 돼요)</label><input class="in" id="memo" maxlength="200" autocomplete="off"><button class="btn wide" type="submit">돌려보내기</button><button class="btn line wide" type="button" id="bkx">취소</button></form></div>';
+        $('#memo').focus(); $('#bkx').onclick = function () { $('#modal').innerHTML = ''; };
+        $('#bk').onsubmit = function (ev) { ev.preventDefault(); act('returnBook', [rid, $('#memo').value], '돌려보냈어요.'); };
+      };
+    });
+  },
+  records: function (el, d) {
+    var cm = BOOK_CM, sid = ADMIN.recSid || '', cnt = {};
+    d.books.forEach(function (b) { if (b.status === 'approved') cnt[b.sid] = (cnt[b.sid] || 0) + 1; });
+    if (sid && !d.students.some(function (s) { return s.id === sid; })) sid = ADMIN.recSid = '';
+    var head = '<div class="row" style="margin-bottom:14px"><label for="rsel" style="font-weight:700">학생</label><select class="in" id="rsel" style="width:auto;flex:1 1 180px;max-width:280px"><option value="">우리 반 전체</option>' +
+      d.students.map(function (s) { return '<option value="' + esc(s.id) + '"' + (s.id === sid ? ' selected' : '') + '>' + esc(s.number + '번 ' + s.name) + ' (' + (cnt[s.id] || 0) + '권)</option>'; }).join('') + '</select><button class="btn" type="button" id="rprint">인쇄 · PDF 저장</button></div>';
+    var body;
+    if (!sid) {
+      body = d.students.length ? '<table class="t"><thead><tr><th>번호</th><th>이름</th><th>승인된 책</th><th>책탑</th><th></th></tr></thead><tbody>' + d.students.map(function (s) {
+        return '<tr><td>' + esc(s.number) + '</td><td>' + esc(s.name) + '</td><td>' + (cnt[s.id] || 0) + '권</td><td>' + heightText(cnt[s.id] || 0, cm) + '</td><td><button class="btn line small" type="button" data-see="' + esc(s.id) + '">기록 보기</button></td></tr>';
+      }).join('') + '</tbody></table><p class="muted">"인쇄 · PDF 저장"을 누르면 학생마다 한 쪽씩 독서기록장이 나옵니다. 승인된 기록만 들어가요.</p>' : '<p class="muted">아직 등록된 학생이 없어요.</p>';
+    } else {
+      var list = d.books.filter(function (b) { return b.sid === sid; }).reverse();
+      body = list.length ? '<div class="stack">' + list.map(function (b) {
+        var p = b.status === 'approved' ? '<span class="pill ok">승인됨</span>' : b.status === 'returned' ? '<span class="pill back">다시 써 오기</span>' : '<span class="pill wait">승인 대기</span>';
+        return '<div class="item stack" data-rec="' + esc(b.rid) + '"><div class="row" style="justify-content:space-between"><strong style="font-size:16px">' + esc(b.title) + '</strong><span class="row"><span class="muted">' + esc(b.date) + '</span>' + p + '</span></div><span class="muted">' + esc([b.author, b.publisher].filter(Boolean).join(' · ')) + (b.classBookId ? ' · 함께 읽는 책' : '') + '</span><p class="note">' + (b.note ? esc(b.note) : '<span class="muted">(감상을 적지 않았어요)</span>') + '</p>' +
+          '<div class="row">' + (d.shell >= 2 ? '<button class="btn line small" type="button" data-ed>고치기</button>' : '') + '<button class="btn line small" type="button" data-del>지우기</button></div></div>';
+      }).join('') + '</div>' : '<p class="muted">아직 기록이 없어요.</p>';
+    }
+    el.innerHTML = head + body;
+    $('#rsel').onchange = function () { ADMIN.recSid = $('#rsel').value; drawAdmin(); };
+    $('#rprint').onclick = function () { printRecords(d, sid ? d.students.filter(function (s) { return s.id === sid; }) : d.students); };
+    el.querySelectorAll('[data-see]').forEach(function (b) { b.onclick = function () { ADMIN.recSid = b.dataset.see; drawAdmin(); }; });
+    el.querySelectorAll('[data-rec]').forEach(function (card) {
+      var rid = card.dataset.rec, b = d.books.filter(function (x) { return x.rid === rid; })[0];
+      if ($('[data-ed]', card)) $('[data-ed]', card).onclick = function () { editBook(b); };
+      $('[data-del]', card).onclick = function () { if (confirm('이 기록을 지울까요? 승인된 기록이면 책탑에서도 빠져요.')) act('deleteBook', [rid], '지웠어요.'); };
+    });
+  },
+  class: function (el, d) {
+    var ok = d.books.filter(function (b) { return b.status === 'approved'; });
+    el.innerHTML = '<div class="grid2"><div class="stack" style="flex:3 1 380px;min-width:0" id="cbl">' +
+      (d.classBooks.length ? d.classBooks.map(function (c) {
+        var readers = {}; ok.forEach(function (b) { if (b.classBookId === c.id) readers[b.sid] = 1; });
+        var unread = d.students.filter(function (s) { return !readers[s.id]; });
+        c.read = d.students.length - unread.length; c.total = d.students.length;
+        return classBookCard(c, '<details><summary>아직 안 읽은 친구 ' + unread.length + '명 (선생님만 보여요)</summary><p class="muted" style="margin:6px 0">' + (unread.length ? esc(unread.map(function (s) { return s.name; }).join(', ')) : '모두 읽었어요.') + '</p></details><div><button class="btn line small" type="button" data-rm="' + esc(c.id) + '">학급 도서에서 빼기</button></div>', 'item');
+      }).join('') : '<p class="muted">아직 정한 책이 없어요. 옆에서 정해 보세요.</p>') + '</div>' +
+      '<form class="item" id="cbf" style="flex:1 1 260px">' + '<strong style="font-size:17px">학급 도서 정하기</strong>' + searchBox('c') +
+      '<label class="f" for="ct">책 제목</label><input class="in" id="ct" maxlength="100" required autocomplete="off"><label class="f" for="ca">지은이</label><input class="in" id="ca" maxlength="60" autocomplete="off"><label class="f" for="cp">출판사</label><input class="in" id="cp" maxlength="60" autocomplete="off">' +
+      '<label class="f" for="cd">언제까지 읽을까요 (비워 두어도 돼요)</label><input class="in" id="cd" type="date" min="' + todayStr() + '"><button class="btn wide" type="submit" style="margin-top:12px">학급 도서로 정하기</button>' +
+      '<p class="muted">권하는 책이지 숙제가 아니에요. 기한이 지나도 아이들은 그대로 기록할 수 있습니다.</p></form></div>';
+    var cover = '';
+    wireSearch('c', function (b) { $('#ct').value = b.title; $('#ca').value = b.author; $('#cp').value = b.publisher; cover = b.cover; });
+    $('#ct').addEventListener('input', function () { cover = ''; });
+    $('#cbf').onsubmit = function (ev) { ev.preventDefault(); act('addClassBook', [{ title: $('#ct').value, author: $('#ca').value, publisher: $('#cp').value, due: $('#cd').value, cover: cover }], '학급 도서로 정했어요.'); };
+    el.querySelectorAll('[data-rm]').forEach(function (b) { b.onclick = function () { if (confirm('학급 도서에서 뺄까요? 아이들이 쓴 기록은 그대로 남아요.')) act('removeClassBook', [b.dataset.rm], '뺐어요.'); }; });
+  },
+  students: function (el, d) {
+    var cnt = {}; d.books.forEach(function (b) { if (b.status === 'approved') cnt[b.sid] = (cnt[b.sid] || 0) + 1; });
+    var nolock = d.students.filter(function (s) { return !s.lock; });
+    el.innerHTML = '<p class="muted" style="margin-top:0">등록된 학생 ' + d.students.length + '명 · 비밀번호는 독서기록장을 볼 때와 책을 기록할 때 써요</p>' +
+      (nolock.length ? '<div class="item" style="background:var(--butter);margin-bottom:12px"><strong>비밀번호가 없는 학생 ' + nolock.length + '명</strong><p class="muted" style="margin:4px 0 10px">비밀번호가 없으면 친구도 그 학생의 독서기록장을 열어 볼 수 있어요.</p><button class="btn small" type="button" id="all1234">모두 1234로 정하기</button></div>' : '') +
+      '<div style="overflow:auto">' +
+      (d.students.length ? '<table class="t"><thead><tr><th>학년</th><th>반</th><th>번호</th><th>이름</th><th>승인된 책</th><th>비밀번호</th><th></th></tr></thead><tbody>' + d.students.map(function (s) {
+        return '<tr data-sid="' + esc(s.id) + '"><td>' + esc(s.grade) + '</td><td>' + esc(s.cls) + '</td><td>' + esc(s.number) + '</td><td>' + esc(s.name) + '</td><td>' + (cnt[s.id] || 0) + '권</td><td>' + (s.lock ? '<span class="pill ok">있음</span> ' : '<span class="pill">없음</span> ') + '<button class="btn line small" type="button" data-pw>' + (s.lock ? '바꾸기' : '정하기') + '</button></td><td><button class="btn line small" type="button" data-rm>지우기</button></td></tr>';
+      }).join('') + '</tbody></table>' : '<p>아직 등록된 학생이 없어요. <button class="btn small" type="button" id="toreg">학생 등록하러 가기</button></p>') + '</div>';
+    if ($('#toreg')) $('#toreg').onclick = function () { ADMIN.tab = 'register'; drawAdmin(); };
+    if ($('#all1234')) $('#all1234').onclick = async function () {
+      if (!confirm(nolock.length + '명의 비밀번호를 1234로 정할까요? 학생마다 나중에 바꿀 수 있어요.')) return;
+      var btn = this; btn.disabled = true;
+      for (var i = 0; i < nolock.length; i++) {
+        btn.textContent = '정하는 중 ' + (i + 1) + '/' + nolock.length;
+        var sid = nolock[i].id, r = await guard(function () { return rpc('updateStudent', [APP.token, sid, { password: '1234' }]); });
+        if (!r) break;
+      }
+      toast('비밀번호를 정했어요.'); render();
+    };
+    el.querySelectorAll('[data-sid]').forEach(function (tr) {
+      var sid = tr.dataset.sid;
+      $('[data-rm]', tr).onclick = function () { if (confirm('이 학생과 학생의 책 기록을 모두 지울까요? 되돌릴 수 없어요.')) act('deleteStudent', [sid], '지웠어요.'); };
+      $('[data-pw]', tr).onclick = function () {
+        $('#modal').innerHTML = '<div class="shade"><form class="sheet" id="spw"><h2>학생 비밀번호</h2><label class="f" for="np">새 비밀번호 (비워 두면 비밀번호 없이 들어가요 · 잊어버린 학생은 여기서 새로 정해 주세요)</label><input class="in" id="np" autocomplete="off" maxlength="20"><button class="btn wide" type="submit">저장</button><button class="btn line wide" type="button" id="spx">취소</button></form></div>';
+        $('#np').focus(); $('#spx').onclick = function () { $('#modal').innerHTML = ''; };
+        $('#spw').onsubmit = function (ev) { ev.preventDefault(); act('updateStudent', [sid, { password: $('#np').value }], '저장했어요.'); };
+      };
+    });
+  },
+  register: function (el) {
+    el.innerHTML = '<form id="bulk" style="max-width:520px"><label class="f" for="bt" style="margin-top:0">한 줄에 한 명: 학년 반 번호 이름 비밀번호 (비밀번호는 빼도 돼요 · 엑셀에서 복사해 붙여도 돼요)</label><textarea class="in" id="bt" style="min-height:220px" placeholder="5 1 1 김하늘 2580&#10;5 1 2 이도윤"></textarea><button class="btn" type="submit" style="margin-top:12px">등록하기</button><p class="muted">비밀번호를 빼면 이름만 눌러 들어가요. 나중에 "학생 관리"에서 정하거나 한꺼번에 1234로 정할 수 있어요.</p></form>';
+    $('#bulk').onsubmit = function (ev) {
+      ev.preventDefault();
+      var rows = $('#bt').value.split(/\n/).map(function (l) { return l.trim().split(/[\t, ]+/); }).filter(function (p) { return p.length >= 4 && p[3]; })
+        .map(function (p) { var pw = (p.length >= 5 && /^\d{4,}$/.test(p[p.length - 1])) ? p.pop() : ''; return { grade: p[0], cls: p[1], number: p[2], name: p.slice(3).join(' '), password: pw }; });
+      if (!rows.length) { toast('"학년 반 번호 이름" 순서로 적어 주세요.'); return; }
+      ADMIN.tab = 'students';
+      act('addStudentsBulk', [rows], rows.length + '명을 등록했어요.');
+    };
+  },
+  rule: function (el, d) {
+    var r = d.settings.rule;
+    el.innerHTML = '<form id="rf" style="max-width:520px"><label class="row" style="min-height:44px;font-weight:700"><input type="checkbox" id="ron" style="width:22px;height:22px"' + (r.on ? ' checked' : '') + '> 보내기 전에 한 번 더 생각하게 하기</label>' +
+      '<div class="row" style="flex-wrap:nowrap;gap:10px"><div style="flex:1"><label class="f" for="rk">기준 종류</label><select class="in" id="rk"><option value="sentence"' + (r.kind === 'sentence' ? ' selected' : '') + '>문장 수</option><option value="char"' + (r.kind === 'char' ? ' selected' : '') + '>글자 수</option></select></div><div style="flex:1"><label class="f" for="rm">최소</label><input class="in" id="rm" type="number" min="1" max="2000" value="' + r.min + '"></div></div>' +
+      '<label class="f" for="rq">아이들에게 보여 줄 생각 질문 (한 줄에 하나, 5개까지)</label><textarea class="in" id="rq">' + esc(r.questions.join('\n')) + '</textarea>' +
+      '<p class="muted">기준에 못 미쳐도 아이는 그대로 보낼 수 있어요. 기록 승인 화면에 "기준보다 짧음" 표시만 붙습니다.</p><button class="btn" type="submit">저장</button></form>';
+    $('#rf').onsubmit = function (ev) { ev.preventDefault(); act('setSettings', [{ rule: { on: $('#ron').checked, kind: $('#rk').value, min: Number($('#rm').value) || 1, questions: $('#rq').value.split(/\n/).map(function (s) { return s.trim(); }).filter(Boolean).slice(0, 5) } }], '저장했어요.'); };
+  },
+  board: function (el, d) {
+    var link = APP.stuLink || '';
+    el.innerHTML = '<div class="stack" style="max-width:560px">' + (d.shell >= 2 ? '<form class="item" id="cnf"><label class="f" for="cn" style="margin-top:0">화면에 보일 학급 이름 (비우면 시트 이름을 씁니다)</label><div class="row" style="flex-wrap:nowrap"><input class="in" id="cn" maxlength="30" autocomplete="off" value="' + esc(d.settings.className || '') + '" placeholder="' + esc(classTitle(d.sheetName)) + '"><button class="btn small" type="submit" style="white-space:nowrap">저장</button></div></form>' : '') + (d.shell >= 2 ? '<div class="item"><label class="f" for="gr" style="margin-top:0">우리 반 학년 (현황판의 "내 키" 목표에 쓰여요)</label><select class="in" id="gr">' + Object.keys(GRADE_NAME).map(function (k) { return '<option value="' + k + '"' + (classGrade() === k ? ' selected' : '') + '>' + GRADE_NAME[k] + ' · 평균 ' + KID_CM[k] + 'cm</option>'; }).join('') + (classGrade() ? '' : '<option value="" selected>고르지 않음 (140cm로 셈)</option>') + '</select><p class="muted" style="margin:8px 0 0">여러 학년이 함께 쓰면 가운데 학년을 고르세요.</p></div>' : '') + '<div class="item"><label class="row" style="min-height:44px;font-weight:700"><input type="checkbox" id="sn" style="width:22px;height:22px"' + (d.settings.showNames ? ' checked' : '') + '> 현황판에 친구 이름과 권수 보이기</label><p class="muted" style="margin:0">끄면 현황판에는 우리 반 전체 책탑만 보여요.</p></div>' +
+      '<div class="item"><strong>학생에게 알려 줄 주소</strong><input class="in" id="lk" readonly value="' + esc(link) + '" style="margin-top:8px"><div class="row" style="margin-top:8px"><button class="btn line small" type="button" id="cp">주소 복사</button><button class="btn small" type="button" id="bq">접속 QR 크게 보기</button></div><p class="muted" style="margin:8px 0 0">현황판 오른쪽 위의 "접속 QR" 단추로도 언제든 띄울 수 있어요.</p></div>' +
+      '<div class="item"><strong>공간 관리</strong><p class="muted" style="margin:4px 0 8px">학생 QR 새로 만들기, 함께 쓰는 선생님, 공간 비밀번호, 기록 내려받기·옮겨 오기는 공간 관리에서 해요.</p><button class="btn line small" type="button" data-go="space">공간 관리</button></div></div>';
+    if ($('#cnf')) $('#cnf').onsubmit = function (ev) { ev.preventDefault(); act('setSettings', [{ className: $('#cn').value }], '학급 이름을 저장했어요.'); };
+    if ($('#gr')) $('#gr').onchange = function () { if ($('#gr').value) act('setSettings', [{ extra: { grade: $('#gr').value } }], '학년을 저장했어요.'); };
+    $('#sn').onchange = function () { act('setSettings', [{ showNames: $('#sn').checked }], '저장했어요.'); };
+    $('#bq').onclick = showQr;
+    $('#cp').onclick = function () { var i = $('#lk'); i.select(); (navigator.clipboard ? navigator.clipboard.writeText(i.value) : Promise.reject()).then(function () { toast('주소를 복사했어요.'); }, function () { toast('주소를 길게 눌러 복사해 주세요.'); }); };
+  },
+  pw: function (el) {
+    el.innerHTML = '<div class="item" style="max-width:520px"><strong>선생님 확인</strong><p class="muted" style="margin:4px 0 10px">리더스 2는 구글 로그인으로 선생님을 확인해서 선생님 비밀번호가 없어요. 공간 비밀번호·복구 코드·함께 쓰는 선생님은 공간 관리에서 바꿔요.</p><button class="btn line small" type="button" data-go="space">공간 관리</button></div><form id="pf" hidden style="max-width:420px">' + (APP.pwDefault ? '<p class="pill wait" style="margin:0 0 8px">아직 처음 비밀번호(1234)예요. 바꿔 주세요.</p>' : '') + '<label class="f" for="npw" style="margin-top:0">새 비밀번호 (4자 이상)</label><input class="in" id="npw" type="password" autocomplete="new-password"><button class="btn" type="submit" style="margin-top:12px">바꾸기</button></form>' +
+      (ADMIN.data.shell >= 2 ? '<div class="item" style="max-width:520px;margin-top:22px"><strong>책 기록 모두 지우기</strong><p class="muted" style="margin:4px 0 10px">새 학년을 시작할 때 씁니다. 책 기록이 모두 지워지고 책탑이 0권이 됩니다. 학생 명단·학급 도서·설정은 그대로 남아요. 되돌릴 수 없으니 먼저 공간 관리에서 기록을 내려받아 두세요.</p><button class="btn line small" type="button" id="rs">책 기록 모두 지우기</button></div>' : '');
+    if ($('#rs')) $('#rs').onclick = function () {
+      $('#modal').innerHTML = '<div class="shade"><form class="sheet" id="rsf"><h2>책 기록 모두 지우기</h2><p style="margin:0">정말 지우려면 아래 칸에 <b>지우기</b> 라고 적어 주세요.</p><label class="f" for="rsw">확인</label><input class="in" id="rsw" autocomplete="off"><button class="btn wide" type="submit">모두 지우기</button><button class="btn line wide" type="button" id="rsx">취소</button></form></div>';
+      $('#rsw').focus(); $('#rsx').onclick = function () { $('#modal').innerHTML = ''; };
+      $('#rsf').onsubmit = function (ev) { ev.preventDefault(); if ($('#rsw').value.trim() !== '지우기') { toast('"지우기" 라고 적어 주세요.'); return; } act('resetBooks', [], '책 기록을 모두 지웠어요.'); };
+    };
+    $('#pf').onsubmit = async function (ev) { ev.preventDefault(); var r2 = await guard(function () { return rpc('changeAdminPassword', [APP.token, $('#npw').value]); }); if (!r2) return; if (!r2.ok) { toast(r2.message); return; } APP.pwDefault = false; toast('비밀번호를 바꿨어요.'); render(); };
+  },
+  log: async function (el, d) {
+    el.innerHTML = '<p class="muted" style="margin-top:0">리더스 ' + APP.version + ' · 설치 없이 쓰는 판</p>' +
+      (d.shell < APP.latestShell ? '<div class="item" id="shup" style="background:var(--butter);margin-bottom:14px"><strong>껍데기 새 판(' + APP.latestShell + '판)이 나왔어요</strong><p style="margin:6px 0">지금 껍데기(' + d.shell + '판)로도 쓸 수 있지만, 학급 이름 정하기·대기 기록 지우기·책 기록 초기화는 새 판에서 됩니다.</p><ol style="margin:0;padding-left:20px"><li><a href="https://github.com/MusicalPE/readus/blob/main/Shell.gs" target="_blank" rel="noopener">새 Shell.gs</a> 내용을 통째로 복사합니다.</li><li><a href="' + esc(d.sheetUrl) + '" target="_blank" rel="noopener">우리 반 시트</a> → 확장 프로그램 → Apps Script 에서 내용을 모두 지우고 붙여 넣은 뒤 저장합니다.</li><li>배포 → <b>배포 관리</b> → 연필(수정) → 버전: <b>새 버전</b> → 배포. (새 배포를 만들면 주소가 바뀌니 꼭 배포 관리에서)</li></ol></div>' : '') + '<div id="logl" class="stack"><span class="muted">불러오는 중이에요.</span></div>';
+    try {
+      var list = await (await fetch('cloud/changelog.json', { cache: 'no-cache' })).json();
+      if (!$('#logl')) return;
+      $('#logl').innerHTML = list.map(function (v, i) { return '<details class="item"' + (i === 0 ? ' open' : '') + '><summary><strong>' + esc(v.version) + '</strong> <span class="muted">' + esc(v.date) + '</span></summary><ul style="margin:8px 0 0;padding-left:20px">' + v.notes.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul></details>'; }).join('');
+    } catch (e) { if ($('#logl')) $('#logl').innerHTML = '<span class="muted">업데이트 내역을 불러오지 못했어요.</span>'; }
+  }
+};
+
+VIEWS.space = function () { return window.RUCLOUD.spacePage(); };   // 리더스 2: 공간 관리
+
+/* ---------- 시작 ---------- */
+function connectScreen(msg) {
+  $('#nav').innerHTML = '';
+  $('#app').innerHTML = '<form class="card" id="cn" style="max-width:560px;margin:0 auto"><h1 style="font-size:22px">학교 시트와 연결하기</h1><p>' + esc(msg || '선생님이 알려 준 주소로 들어오면 바로 열려요. 처음 설치하는 선생님은 껍데기를 배포하고 받은 주소(…/exec)를 아래에 붙여 넣어 주세요.') + '</p><label class="f" for="su">껍데기 주소</label><input class="in" id="su" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off"><button class="btn wide" type="submit" style="margin-top:12px">연결</button></form>' +
+    '<div class="card" style="max-width:560px;margin:14px auto 0"><strong style="font-size:17px">처음 설치하는 선생님</strong><p>껍데기가 들어 있는 견본 시트의 사본을 만들면 붙여 넣기 없이 바로 배포할 수 있어요.</p><a class="btn wide" id="tpl" href="' + TEMPLATE_URL + '" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;text-decoration:none">견본 시트 사본 만들기</a><p class="muted">사본을 만든 뒤 확장 프로그램 → Apps Script → 배포 → 새 배포(웹 앱)까지 하면 주소가 나옵니다. <a href="https://github.com/MusicalPE/readus#readme" target="_blank" rel="noopener">설치 방법 자세히 보기</a></p></div>';
+  $('#cn').onsubmit = function (ev) {
+    ev.preventDefault();
+    var u = $('#su').value.trim();
+    if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(u) && !/^http:\/\/localhost[:/]/.test(u)) { toast('…/exec 로 끝나는 껍데기 주소를 넣어 주세요.'); return; }
+    location.search = '?s=' + encodeURIComponent(u);
+  };
+}
+// 미리보기 안내 띠
+function demoBar() {
+  var b = document.createElement('div');
+  b.id = 'demobar';
+  b.textContent = '미리보기 · 지어낸 학급이에요. 눌러 본 내용은 저장되지 않고, 새로 고치면 처음으로 돌아가요. 선생님 비밀번호는 아무거나 넣어도 들어가져요.';
+  b.style.cssText = 'background:#3E2C20;color:#FFF6E4;font-size:13px;line-height:1.5;text-align:center;padding:7px 12px';
+  document.body.insertBefore(b, document.body.firstChild);
+}
+async function start() {
+  $('#ver').textContent = APP.version;
+  var q = new URLSearchParams(location.search), s = q.get('s') || '';
+  if (DEMO) s = 'demo';
+  if (!s) { window.RUCLOUD.entry(); return; }   // 리더스 2: 주소에 공간이 없으면 [내 공간]
+  APP.s = s;
+  try {
+    var got = await Promise.all([rpc('ping'), rpc('getSettings')]);
+    APP.ping = got[0]; APP.settings = got[1];
+  } catch (e) { window.RUCLOUD.fail(e); return; }
+  if (!DEMO) { try { APP.token = sessionStorage.getItem('ru_token|' + s) || ''; } catch (e) {} }
+  // 주소에 학교 시트가 빠져 있으면 채워 둠 — 홈 화면에 추가하거나 주소를 복사해도 우리 반으로 열리게
+  if (!q.get('s') && !DEMO) { try { history.replaceState(null, '', location.pathname + '?s=' + encodeURIComponent(s) + location.hash); } catch (e) {} }
+  $('#cls').textContent = classTitle(APP.ping.title);
+  if (APP.ping.shell < APP.requiredShell) toast('껍데기를 새 판으로 바꿔야 해요. 선생님께 알려 주세요.');
+  if (DEMO) { APP.relay = 'demo'; demoBar(); }
+  else { try { var rj = await (await fetch('relay.json', { cache: 'no-cache' })).json(); if (/^https?:\/\//.test(rj.relay || '')) APP.relay = rj.relay; } catch (e) {} }
+  render();
+}
+/* ---------- 앱으로 설치 ---------- */
+var IS_IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+// 아이폰·아이패드는 설치 설명 파일이 있으면 학교 주소(?s=)를 떼고 저장하므로, 지금 주소 그대로 저장되도록 설명 파일을 뺌
+if (IS_IOS && $('#mf')) $('#mf').remove();
+window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); APP.install = e; });
+if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone) $('#inst').style.display = 'none';
+$('#inst').onclick = function () {
+  var how = APP.install ? '<button class="btn wide" type="button" id="insgo">지금 설치하기</button>'
+    : IS_IOS ? '<ol style="margin:0;padding-left:20px;text-align:left"><li>Safari 아래쪽의 <b>공유</b> 단추를 누릅니다.</li><li><b>홈 화면에 추가</b>를 누릅니다.</li><li>오른쪽 위 <b>추가</b>를 누르면 리더스 아이콘이 생깁니다.</li></ol>'
+    : '<ol style="margin:0;padding-left:20px;text-align:left"><li>브라우저 오른쪽 위 <b>메뉴(점 세 개)</b>를 누릅니다.</li><li><b>홈 화면에 추가</b> 또는 <b>앱 설치</b>를 누릅니다.</li><li>컴퓨터에서는 주소 칸 오른쪽의 설치 아이콘을 눌러도 됩니다.</li></ol>';
+  $('#modal').innerHTML = '<div class="shade mid" id="inss"><div class="qrbox" role="dialog" aria-labelledby="inst1"><img src="icons/icon-192.png" alt="" width="84" height="84" style="border-radius:20px"><h2 id="inst1">리더스를 앱처럼 쓰기</h2><p style="margin:0">홈 화면에 아이콘을 만들어 두면 QR을 찍지 않고 바로 우리 반으로 들어와요.</p>' + how + '<button class="btn line wide" type="button" id="insx">닫기</button></div></div>';
+  $('#insx').onclick = function () { $('#modal').innerHTML = ''; };
+  $('#inss').onclick = function (ev) { if (ev.target === ev.currentTarget) $('#modal').innerHTML = ''; };
+  if ($('#insgo')) $('#insgo').onclick = function () { var p = APP.install; APP.install = null; $('#modal').innerHTML = ''; if (p) p.prompt(); };
+};
+try { if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js'); } catch (e) {}
+window.addEventListener('DOMContentLoaded', start);   // 리더스 2: cloud.js(모듈)가 먼저 준비되게
+</script>
+</body>
+</html>

@@ -62,6 +62,24 @@ if (nb !== 12) fail('책 그림 표가 12권이 아님: ' + nb); else pass('책 
 const og = (html.match(/og:image" content="https:\/\/musicalpe\.github\.io\/readus\/([^"?]+)/) || [])[1];
 if (!og || !fs.existsSync(path.join(root, og))) fail('카카오톡 썸네일 그림이 없음: ' + og); else pass('카카오톡 썸네일 그림 ' + og);
 
+// 4-3. 리더스 2 (cloud/) — 화면이 시트판 index.html 과 맞는지, 판 번호, 모듈 문법
+{
+  const { execFileSync } = require('child_process');
+  const cur = read('cloud/index.html');
+  try { execFileSync('python3', [path.join(root, 'dev/make_cloud.py')], { stdio: 'pipe' }); } catch (e) { fail('dev/make_cloud.py 가 멈춤: ' + String(e.stderr || e.message).trim()); }
+  const fresh = read('cloud/index.html');
+  if (fresh !== cur) fail('cloud/index.html 이 index.html 과 맞지 않았음 → 방금 다시 만들었으니 함께 올리기');
+  const cv = (read('cloud/js/cloud.js').match(/const CLOUD_VERSION = '([\d.]+)'/) || [])[1];
+  if (!fresh.includes("version: '" + cv + "', cloud: true")) fail('리더스 2 화면 판 번호가 cloud.js(' + cv + ')와 다름');
+  if (JSON.parse(read('cloud/changelog.json'))[0].version !== cv) fail('cloud/changelog.json 맨 위 판이 ' + cv + '이 아님');
+  ['cloud/js/cloud.js', 'cloud/js/crypto.js', 'cloud/js/fb.js', 'cloud/js/gasfake.js', 'cloud/firebase-config.js'].forEach((f) => {
+    try { execFileSync(process.execPath, ['--check', '--input-type=module'], { input: read(f).replace(/^import .*$/gm, ''), stdio: 'pipe' }); } catch (e) { fail(f + ' 문법 오류: ' + String(e.stderr || e.message).split('\n').slice(0, 4).join(' ')); }
+  });
+  JSON.parse(read('cloud/manifest.webmanifest'));
+  if (!/rules_version = '2'/.test(read('cloud/firestore-rules.txt'))) fail('cloud/firestore-rules.txt 가 이상함');
+  pass('리더스 2: 화면 ' + cv + ' · 시트판 화면과 맞음 · 모듈 문법');
+}
+
 // 5. 공개 저장소에 들어가면 안 되는 것
 JSON.parse(read('relay.json'));
 if (/KakaoAK [0-9a-f]{20,}/i.test(relay + html + shell)) fail('검색 열쇠가 코드에 들어 있음');

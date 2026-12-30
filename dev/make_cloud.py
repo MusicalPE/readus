@@ -9,7 +9,7 @@ index.html 을 고친 뒤 이 스크립트를 다시 돌리면 리더스 2도 �
 """
 import os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CLOUD_VERSION = '2.1.0'
+CLOUD_VERSION = '2.1.1'
 def must(s, a, b, n=1):
     c = s.count(a)
     if c != n: sys.exit(f'바꿀 글자 수가 달라요 ({c}≠{n}): {a[:80]}')

@@ -9,7 +9,7 @@ import * as C from './crypto.js';
 import { sha256Bytes, Sheet } from './gasfake.js';
 import { SCHOOL_SEARCH_URL } from '../firebase-config.js';
 
-const CLOUD_VERSION = '2.1.0';   // 리더스 2 — 시트로 쓰는 판은 1.x 그대로
+const CLOUD_VERSION = '2.1.1';   // 리더스 2 — 시트로 쓰는 판은 1.x 그대로
 const APPV = window.APP;
 const SID = new URLSearchParams(location.search).get('s') || '';
 const BASE = location.origin + location.pathname;
